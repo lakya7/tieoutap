@@ -5,7 +5,7 @@ interface HeroDemoProps {
 const HERO_CARDS = [
   {
     group: 'Difference found:',
-    title: 'INV-90412 · Missing from ledger',
+    title: '88802 · Invoice not posted',
     meta: 'Meridian Ind Supplies · Statement only',
     amount: '+15,780.00',
     status: 'Flagged',
@@ -14,7 +14,7 @@ const HERO_CARDS = [
   },
   {
     group: 'Email drafted:',
-    title: 'PAY-1104 · Unapplied payment',
+    title: '88367 · Part payment unapplied',
     meta: 'Meridian Ind Supplies · Ready to review',
     amount: '+10,000.00',
     status: 'Draft ready',
