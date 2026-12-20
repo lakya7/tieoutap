@@ -111,13 +111,13 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
   }
 
   return (
-    <nav ref={navRef} className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
-      <div className="flex items-center justify-between py-5">
-        <span className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine text-base font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
+    <nav ref={navRef} className="relative mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-14">
+      <div className="flex items-center justify-between gap-2 py-4 sm:py-5">
+        <span className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-pine text-sm font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)] sm:h-10 sm:w-10 sm:text-base">
             TA
           </span>
-          <span className="whitespace-nowrap text-base font-bold tracking-[0.05em] text-ink sm:text-lg">
+          <span className="whitespace-nowrap text-sm font-bold tracking-[0.04em] text-ink sm:text-lg sm:tracking-[0.05em]">
             TIEOUT <span className="text-pine">AP</span>
           </span>
         </span>
@@ -167,7 +167,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           </a>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={onSampleRun}
@@ -178,7 +178,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <button
             type="button"
             onClick={onOpenApp}
-            className="btn-primary whitespace-nowrap px-4 py-2 text-sm font-semibold sm:px-6 sm:py-2.5 sm:text-[15px]"
+            className="btn-primary whitespace-nowrap px-3 py-2 text-xs font-semibold sm:px-6 sm:py-2.5 sm:text-[15px]"
           >
             Open the app
           </button>
@@ -191,7 +191,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
               setMobileOpen((o) => !o)
               setOpen(null)
             }}
-            className="rounded-sm p-2 text-ink hover:bg-ink/5 md:hidden"
+            className="shrink-0 rounded-sm p-1.5 text-ink hover:bg-ink/5 sm:p-2 md:hidden"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
               {mobileOpen ? (
