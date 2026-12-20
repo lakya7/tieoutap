@@ -75,12 +75,12 @@ function FileDrop({
         setDragging(false)
         readFile(e.dataTransfer.files[0])
       }}
-      className={`flex h-40 w-full flex-col items-center justify-center gap-2 border-2 border-dashed p-4 text-center transition-colors ${
+      className={`flex h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-5 text-center transition-colors ${
         dragging
-          ? 'border-pine bg-moss'
+          ? 'border-pine bg-moss/80'
           : fileName
-            ? 'border-pine/60 bg-moss/50'
-            : 'border-line bg-paper hover:border-ink-faint'
+            ? 'border-mint/50 bg-mint-soft/70'
+            : 'border-line bg-cream/50 hover:border-pine/60 hover:bg-sky/40'
       }`}
     >
       <input
@@ -96,7 +96,7 @@ function FileDrop({
       ) : readError ? (
         <span className="px-2 text-xs text-red-700">{readError}</span>
       ) : fileName ? (
-        <span className="bg-moss px-2 py-0.5 font-mono text-xs text-pine-deep">
+        <span className="rounded-full bg-mint-soft px-3 py-0.5 font-mono text-xs font-semibold text-[#067647]">
           {fileName}
         </span>
       ) : (
@@ -318,19 +318,43 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="border border-line bg-cream p-6">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-faint">New run</p>
-        <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-ink">
-          Start a reconciliation run
+    <div className="mx-auto max-w-3xl space-y-5">
+      {/* Bright welcome strip (RefundTiq app.css inspired) */}
+      <div className="app-welcome px-6 py-6 sm:px-7">
+        <h2 className="font-display text-3xl font-normal leading-tight text-ink sm:text-[2.15rem]">
+          Start a <em className="italic text-pine">reconciliation run</em>
         </h2>
-        <p className="mt-2 text-sm text-ink-soft">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
           Upload the supplier statement and your AP open-items export. Reconciliation runs
           in your browser. Server trips are opt-in and minimal: a PDF or image statement is
           read into lines then discarded, and AI column mapping sends only the header row
           plus three sample values — never the file.
         </p>
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[
+            ['1', 'Upload files', false],
+            ['2', 'Match & classify', false],
+            ['3', 'Tie out to 0.00', true],
+          ].map(([num, label, done]) => (
+            <span
+              key={String(label)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink shadow-[0_2px_8px_rgba(13,21,48,0.06)]"
+            >
+              <span
+                className={`inline-grid h-4.5 w-4.5 place-items-center rounded-full text-[11px] font-bold text-white ${
+                  done ? 'bg-mint' : 'bg-pine'
+                }`}
+              >
+                {num}
+              </span>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="editorial-card p-6 sm:p-7">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FileDrop
             label="Supplier statement (PDF, image, CSV or Excel)"
             hint="PDF/PNG/JPG are read for you; CSV, TSV, or Excel — columns: ref, date, type, amount, po, currency"
@@ -362,9 +386,9 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
           />
         </div>
         <ReportHelp />
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Supplier
             </span>
             <input
@@ -375,11 +399,11 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
                 setSupplier(e.target.value)
               }}
               placeholder="MERIDIAN IND SUPPLIES"
-              className="mt-1 w-full border border-line bg-paper px-3 py-2 text-sm focus:border-pine focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-line bg-cream/50 px-3.5 py-2.5 text-sm text-ink focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
             />
           </label>
           <label className="block">
-            <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Statement as-at date
             </span>
             <input
@@ -389,7 +413,7 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
                 asAtAuto.current = false
                 setAsAt(e.target.value)
               }}
-              className="mt-1 w-full border border-line bg-paper px-3 py-2 text-sm focus:border-pine focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-line bg-cream/50 px-3.5 py-2.5 text-sm text-ink focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
             />
           </label>
         </div>

@@ -3,40 +3,38 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-accent: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  /* Soften the default small radius so cards, inputs and chips feel rounded. */
-  --radius-sm: 0.5rem;
+  /* Generous rounding so cards, inputs, and chips feel warm and modern. */
+  --radius-sm: 0.75rem;
 
-  /* Light accounting-SaaS palette: white surfaces, deep-navy text, bright
-     blue accent. Token names kept from the earlier themes so existing
-     class usage maps 1:1 (paper = page bg, ink = primary text,
-     pine/gold = accent, night/burgundy = tinted panel surfaces). */
+  /* Bright, positive RefundTiq-inspired palette: pure white cards, warm sunlit
+     ivory surfaces, deep midnight ink, vivid cobalt blue, and positive emerald.
+     Token names kept compatible so existing components map 1:1. */
   --color-paper: #ffffff;
-  --color-cream: #f5f9fa;
-  --color-ink: #000856;
-  --color-ink-soft: #3d4663;
-  --color-ink-faint: #66708c;
-  --color-line: #d6dade;
-  --color-pine: #1f65d6;
-  --color-pine-deep: #184390;
-  --color-moss: #e7effb;
-  --color-gold: #1f65d6;
-  --color-gold-light: #9cdbf5;
-  --color-burgundy: #000856;
-  --color-burgundy-soft: #1f65d6;
-  --color-night: #f5f9fa;
-  --color-night-card: #ecf2f6;
-  --color-night-warm: #e7effb;
-  --color-cyan: #13b5ea;
-  --color-mint: #00a870;
+  --color-cream: #f8f6f2;
+  --color-sky: #eef5ff;
+  --color-ink: #0d1530;
+  --color-ink-soft: #475269;
+  --color-ink-faint: #6b758a;
+  --color-line: #e4e7f0;
+  --color-pine: #2563eb;
+  --color-pine-deep: #1d4ed8;
+  --color-moss: #e8f0ff;
+  --color-gold: #2563eb;
+  --color-gold-light: #93c5fd;
+  --color-burgundy: #2563eb;
+  --color-burgundy-soft: #4f7cff;
+  --color-night: #f4f7fc;
+  --color-night-card: #eef4ff;
+  --color-night-warm: #f8f6f2;
+  --color-cyan: #0ea5e9;
+  --color-mint: #16a34a;
+  --color-mint-soft: #e9f9f0;
 }
 
 body {
@@ -50,21 +48,66 @@ body {
   border-bottom: 2px solid currentColor;
 }
 
-/* Primary action: solid brand-blue pill with white text. */
-.btn-primary {
-  border-radius: 9999px;
-  background-color: #1f65d6;
-  color: #ffffff;
-}
-.btn-primary:hover:not(:disabled) {
-  background-color: #184390;
-}
-.btn-primary:disabled {
-  background-color: #e1e2e5;
-  color: #66708c;
+/* Sunlit bright hero backdrop: warm ivory with gentle sky-blue & sunlight wash. */
+.hero-sunlit {
+  background:
+    radial-gradient(ellipse 65% 55% at 88% 18%, rgba(124, 196, 248, 0.28) 0%, rgba(124, 196, 248, 0) 68%),
+    radial-gradient(ellipse 55% 50% at 12% 85%, rgba(254, 215, 170, 0.28) 0%, rgba(254, 215, 170, 0) 65%),
+    linear-gradient(180deg, #fffdfa 0%, #f8f6f2 100%);
 }
 
-/* Numbered step badge: solid brand-blue square with a white figure. */
+/* App home bright welcome banner (RefundTiq app.css inspired). */
+.app-welcome {
+  background: linear-gradient(135deg, #dff0ff 0%, #eef6ff 55%, #fffdfa 100%);
+  border: 1px solid #cfe3ff;
+  border-radius: 1.25rem;
+}
+
+/* Translucent white glass card for hero showcase. */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(228, 231, 240, 0.95);
+  box-shadow: 0 14px 36px rgba(13, 21, 48, 0.09);
+}
+
+/* Crisp elevated white content card. */
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e7f0;
+  border-radius: 1.125rem;
+  box-shadow: 0 8px 26px rgba(13, 21, 48, 0.05);
+}
+
+/* Primary action: vivid cobalt blue pill with soft blue glow. */
+.btn-primary {
+  border-radius: 9999px;
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.36);
+}
+.btn-primary:disabled {
+  background-color: #e2e6ef;
+  color: #6b758a;
+  box-shadow: none;
+}
+
+/* Editorial Instrument Serif step number (01, 02, 03...). */
+.step-num-serif {
+  font-family: var(--font-display);
+  color: #2563eb;
+  font-size: 2.35rem;
+  line-height: 1;
+  font-weight: 400;
+  display: inline-block;
+}
+
+/* Keep legacy .num-chip styled cleanly if referenced elsewhere. */
 .num-chip {
   display: inline-flex;
   align-items: center;
@@ -72,21 +115,22 @@ body {
   width: 2.5rem;
   height: 2.5rem;
   flex: none;
-  border-radius: 0.5rem;
-  background-color: #1f65d6;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.05rem;
+  border-radius: 0.75rem;
+  background-color: #e8f0ff;
+  color: #2563eb;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
 }
 
-/* Emphatic inline text link: bold, underlined, navy. */
+/* Emphatic inline text link: RefundTiq-style cobalt underlined link. */
 .link-bold {
-  font-weight: 700;
-  color: #000856;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+  color: #2563eb;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 2px;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 .link-bold:hover {
-  color: #1f65d6;
+  color: #1d4ed8;
 }

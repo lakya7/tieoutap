@@ -113,17 +113,12 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
   return (
     <nav ref={navRef} className="relative mx-auto max-w-6xl px-6">
       <div className="flex items-center justify-between py-5">
-        <span className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pine text-lg font-extrabold text-white">
+        <span className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine text-sm font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
             TA
           </span>
-          <span>
-            <span className="block text-xl font-extrabold tracking-tight text-ink">
-              TieOut <span className="text-pine">AP</span>
-            </span>
-            <span className="block text-xs font-medium text-ink-faint">
-              Every difference explained
-            </span>
+          <span className="text-[15px] font-bold tracking-[0.06em] text-ink">
+            TIEOUT <span className="text-pine">AP</span>
           </span>
         </span>
 
@@ -135,10 +130,10 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
               type="button"
               aria-expanded={open === menu.id}
               onClick={() => setOpen((o) => (o === menu.id ? null : menu.id))}
-              className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
+              className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                 open === menu.id
-                  ? 'btn-primary'
-                  : 'text-ink hover:bg-moss hover:text-pine'
+                  ? 'bg-moss text-pine font-semibold'
+                  : 'text-ink-soft hover:bg-moss/70 hover:text-pine'
               }`}
             >
               {menu.label}
@@ -157,9 +152,16 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
             </button>
           ))}
           <a
+            href="#pricing"
+            onClick={closeAll}
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-moss/70 hover:text-pine"
+          >
+            Pricing
+          </a>
+          <a
             href="#contact"
             onClick={closeAll}
-            className="rounded-full px-3.5 py-2 text-sm font-bold text-ink hover:bg-moss hover:text-pine"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-moss/70 hover:text-pine"
           >
             Contact
           </a>
@@ -169,14 +171,14 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <button
             type="button"
             onClick={onSampleRun}
-            className="hidden rounded-full border-2 border-line px-4 py-2 text-sm font-bold text-ink hover:border-pine hover:text-pine sm:block"
+            className="hidden rounded-full border border-line bg-white/80 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-pine hover:text-pine sm:block"
           >
             See a sample run
           </button>
           <button
             type="button"
             onClick={onOpenApp}
-            className="btn-primary px-4.5 py-2 text-sm font-bold transition-colors"
+            className="btn-primary px-5 py-2 text-sm font-semibold"
           >
             Open the app
           </button>

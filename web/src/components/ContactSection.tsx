@@ -55,26 +55,26 @@ export function ContactSection() {
     <section id="contact" className="border-t border-line bg-paper">
       <div className="mx-auto max-w-2xl px-6 py-24">
         <p className="text-center">
-          <span className="inline-flex items-center rounded-full bg-moss px-3.5 py-1 text-[13px] font-bold text-pine">
+          <span className="inline-flex items-center rounded-full bg-moss px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-pine">
             Contact
           </span>
         </p>
-        <h2 className="mt-5 text-center text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-[2.5rem]">
-          Get in touch.
+        <h2 className="mt-4 text-center font-display text-[2.35rem] font-normal leading-[1.08] text-ink sm:text-[3.15rem]">
+          Get in <em className="italic text-pine">touch.</em>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-center leading-relaxed text-ink-soft">
           Questions, a statement format we should support, or a walkthrough for your team —
           send a message and we&rsquo;ll reply by email.
         </p>
         {status === 'sent' ? (
-          <div className="mt-10 rounded-2xl border border-pine/30 bg-moss p-8 text-center">
-            <p className="text-lg font-bold text-pine-deep">Message sent</p>
-            <p className="mt-2 text-sm text-pine">
+          <div className="mt-10 rounded-2xl border border-mint/25 bg-mint-soft p-8 text-center">
+            <p className="text-lg font-bold text-[#067647]">Message sent</p>
+            <p className="mt-2 text-sm text-[#067647]/90">
               Thanks for reaching out — we&rsquo;ll get back to you shortly.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-10 space-y-5">
+          <form onSubmit={handleSubmit} className="editorial-card mt-10 space-y-5 p-6 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="block text-sm font-semibold text-ink">
@@ -86,7 +86,7 @@ export function ContactSection() {
                   type="text"
                   required
                   autoComplete="name"
-                  className="mt-1.5 w-full rounded-lg border border-line bg-cream px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-pine focus:outline-none focus:ring-1 focus:ring-pine"
+                  className="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
                   placeholder="Jane Doe"
                 />
               </div>
@@ -100,7 +100,7 @@ export function ContactSection() {
                   type="email"
                   required
                   autoComplete="email"
-                  className="mt-1.5 w-full rounded-lg border border-line bg-cream px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-pine focus:outline-none focus:ring-1 focus:ring-pine"
+                  className="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
                   placeholder="jane@company.com"
                 />
               </div>
@@ -114,7 +114,7 @@ export function ContactSection() {
                 name="message"
                 required
                 rows={5}
-                className="mt-1.5 w-full rounded-lg border border-line bg-cream px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-pine focus:outline-none focus:ring-1 focus:ring-pine"
+                className="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
                 placeholder="How can we help?"
               />
             </div>
@@ -123,16 +123,16 @@ export function ContactSection() {
                 {error}
               </p>
             )}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="text-xs text-ink-faint">
                 Only what you type here is sent — your reconciliation files stay in your browser.
               </p>
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="shrink-0 rounded-lg btn-primary px-6 py-2.5 text-sm font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                className="shrink-0 btn-primary px-6 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {status === 'sending' ? 'Sending…' : 'Send message'}
+                {status === 'sending' ? 'Sending…' : 'Send message →'}
               </button>
             </div>
           </form>
