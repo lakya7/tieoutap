@@ -103,15 +103,15 @@ function SectionHead({
   center?: boolean
 }) {
   return (
-    <div className={center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
+    <div className={center ? 'mx-auto max-w-4xl text-center' : 'max-w-4xl'}>
       <p
-        className={`inline-flex items-center rounded-full bg-moss px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-pine ${
+        className={`inline-flex items-center rounded-full bg-moss px-4 py-1 text-[13px] font-bold uppercase tracking-[0.06em] text-pine ${
           center ? 'justify-center' : ''
         }`}
       >
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-display text-[2.35rem] font-normal leading-[1.08] tracking-[-0.01em] text-ink sm:text-[3.25rem]">
+      <h2 className="mt-4 font-display text-[2.5rem] font-normal leading-[1.06] tracking-[-0.01em] text-ink sm:text-[3.4rem] lg:text-[3.75rem]">
         {title}
         {accent && (
           <>
@@ -158,37 +158,37 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
           <LandingNav onOpenApp={onOpenApp} onSampleRun={onSampleRun} />
         </header>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-12 lg:grid-cols-2 lg:pt-16">
-          <div>
-            <p className="inline-flex items-center rounded-full bg-white/90 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-pine shadow-[0_2px_10px_rgba(13,21,48,0.06)]">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 pb-16 pt-12 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:pt-16">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center rounded-full bg-white/90 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-pine shadow-[0_2px_10px_rgba(13,21,48,0.06)]">
               Supplier statement reconciliation
             </p>
-            <h1 className="mt-5 font-serif text-[2.65rem] font-bold leading-[1.03] tracking-[-0.02em] text-ink sm:text-[3.75rem]">
+            <h1 className="mt-5 font-serif text-[2.75rem] font-bold leading-[1.03] tracking-[-0.02em] text-ink sm:text-[4rem] lg:text-[4.55rem]">
               Know exactly why your supplier balance{' '}
               <em className="italic text-pine">doesn&rsquo;t match.</em>
             </h1>
-            <p className="mt-5 text-lg font-semibold text-ink/85">
+            <p className="mt-6 text-xl font-semibold text-ink/85 sm:text-[22px]">
               Match it. Explain it. Tie it out to the penny.
             </p>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-soft">
+            <p className="mt-3.5 max-w-2xl text-lg leading-relaxed text-ink-soft">
               Upload the supplier statement and your AP export &mdash; TieOut matches
               every line in your browser, classifies every difference with supporting
               evidence, and proves the remaining variance is 0.00 &mdash; or tells you
               plainly that it is not.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={onSampleRun}
-                className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-[15px] font-semibold"
+                className="btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-base font-semibold"
               >
                 Try the sample reconciliation <span aria-hidden="true">→</span>
               </button>
-              <button type="button" onClick={onOpenApp} className="link-bold text-[15px]">
+              <button type="button" onClick={onOpenApp} className="link-bold text-base">
                 Reconcile your own statement
               </button>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2.5 text-[15px] text-ink-soft">
               {[
                 'No ERP integration required',
                 'AI reads PDF statements',
@@ -201,19 +201,19 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
               ))}
             </ul>
           </div>
-          <div className="flex min-w-0 justify-center lg:justify-end">
+          <div className="flex min-w-0 justify-center lg:col-span-5 lg:justify-end">
             <HeroDemo onSampleRun={onSampleRun} />
           </div>
         </div>
 
         {/* ERP compatibility strip (RefundTiq-style) */}
-        <div className="mx-auto max-w-6xl border-t border-line/70 px-6 py-8 text-center">
-          <div className="flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm font-bold tracking-[0.02em] text-ink-soft">
+        <div className="mx-auto max-w-[1600px] border-t border-line/70 px-6 py-9 text-center lg:px-12">
+          <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 text-base font-bold tracking-[0.02em] text-ink-soft">
             {ERPS.map((erp) => (
               <span key={erp}>{erp}</span>
             ))}
           </div>
-          <p className="mt-3 text-xs text-ink-faint">
+          <p className="mt-3 text-sm text-ink-faint">
             Works with any ERP or accounting export. No connectors or credentials needed.
           </p>
         </div>
@@ -221,32 +221,32 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* Stats ledger strip */}
       <div className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-12">
           {STATS.map((s) => (
-            <div key={s.value} className="editorial-card p-6">
-              <p className="font-display text-5xl font-normal leading-none text-pine">
+            <div key={s.value} className="editorial-card p-7">
+              <p className="font-display text-5xl font-normal leading-none text-pine sm:text-[3.5rem]">
                 {s.value}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.label}</p>
+              <p className="mt-3.5 text-base leading-relaxed text-ink-soft">{s.label}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Features */}
-      <section id="features" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-24">
+      <section id="features" className="mx-auto max-w-[1600px] scroll-mt-6 px-6 py-24 lg:px-12">
         <SectionHead
           eyebrow="What you get"
           title="Everything you need to clear a"
           accent="statement"
           center
         />
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-14 grid gap-7 md:grid-cols-3">
           {FEATURES.map((f) => (
-            <div key={f.n} className="editorial-card p-7">
+            <div key={f.n} className="editorial-card p-8">
               <span className="step-num-serif">{f.n}</span>
-              <h3 className="mt-3 text-lg font-bold text-ink">{f.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{f.body}</p>
+              <h3 className="mt-3.5 text-xl font-bold text-ink">{f.title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-ink-soft">{f.body}</p>
             </div>
           ))}
         </div>
@@ -254,59 +254,59 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* AI vs determinism */}
       <section id="ai" className="scroll-mt-6 border-y border-line bg-cream text-ink">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead
             eyebrow="Where the AI stops"
             title="AI where it helps. Determinism where it"
             accent="counts."
           />
-          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">
             AI is great at reading documents and wording explanations — and terrible at
             being right every time. So TieOut draws a hard line: AI touches the
             paperwork and the prose, never the numbers.
           </p>
 
           <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <div className="space-y-4">
+            <div className="space-y-5">
               {AI_ITEMS.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl border border-line bg-white p-6 border-l-[3px] border-l-pine shadow-[0_6px_22px_rgba(13,21,48,0.04)]"
+                  className="rounded-2xl border border-line bg-white p-7 border-l-[3px] border-l-pine shadow-[0_6px_22px_rgba(13,21,48,0.04)]"
                 >
-                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
                     <span className="h-2 w-2 rounded-full bg-pine" aria-hidden="true" />
                     {item.tag}
                   </span>
-                  <h3 className="mt-2 text-[17px] font-bold text-ink">{item.label}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                  <h3 className="mt-2 text-xl font-bold text-ink">{item.label}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-ink-soft">{item.body}</p>
                 </div>
               ))}
             </div>
-            <div className="editorial-card p-8 sm:p-10">
-              <p className="inline-flex items-center rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-[#067647]">
+            <div className="editorial-card p-8 sm:p-11">
+              <p className="inline-flex items-center rounded-full bg-mint-soft px-3.5 py-1 text-[13px] font-bold text-[#067647]">
                 And then — no AI at all
               </p>
-              <h3 className="mt-4 font-display text-4xl font-normal leading-[1.1] text-ink">
+              <h3 className="mt-4 font-display text-4xl font-normal leading-[1.08] text-ink sm:text-5xl">
                 Determinism does the <em className="italic text-pine">maths.</em>
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-4 text-base leading-relaxed text-ink-soft">
                 Matching, arithmetic, classification and the bridge run in a
                 deterministic six-pass cascade — no model anywhere in the numbers.
                 The same two files always produce the same findings and the same
                 bridge.
               </p>
-              <div className="mt-7 space-y-2.5 text-sm text-ink-soft">
-                <div className="flex justify-between border-t border-line pt-3">
+              <div className="mt-8 space-y-3 text-base text-ink-soft">
+                <div className="flex justify-between border-t border-line pt-3.5">
                   <span>Same two files in</span>
                   <span className="font-semibold text-ink">every time</span>
                 </div>
-                <div className="flex justify-between border-t border-line pt-3">
+                <div className="flex justify-between border-t border-line pt-3.5">
                   <span>Same answer out</span>
                   <span className="font-semibold text-ink">every time</span>
                 </div>
-                <div className="mt-4 flex items-center justify-between rounded-xl border border-mint/25 bg-mint-soft px-4 py-3 text-[#067647]">
+                <div className="mt-5 flex items-center justify-between rounded-xl border border-mint/25 bg-mint-soft px-5 py-3.5 text-[#067647]">
                   <span className="font-bold">Unexplained</span>
-                  <span className="font-display text-3xl font-normal leading-none">0.00</span>
+                  <span className="font-display text-4xl font-normal leading-none">0.00</span>
                 </div>
               </div>
             </div>
@@ -316,19 +316,19 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* How it works */}
       <section id="how" className="scroll-mt-6 border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead
             eyebrow="How it works"
             title="From statement to signed-off in"
             accent="4 steps"
             center
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s) => (
-              <div key={s.n} className="editorial-card p-6">
+              <div key={s.n} className="editorial-card p-7">
                 <span className="step-num-serif">{s.n}</span>
-                <h3 className="mt-3 text-lg font-bold text-ink">{s.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+                <h3 className="mt-3.5 text-xl font-bold text-ink">{s.title}</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-ink-soft">{s.body}</p>
               </div>
             ))}
           </div>
@@ -337,13 +337,13 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* The actual results screen */}
       <section id="results" className="scroll-mt-6 border-b border-line bg-sky/45">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead
             eyebrow="The actual screen"
             title="This is the real output — not a"
             accent="mock-up"
           />
-          <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-4xl text-lg leading-relaxed text-ink-soft">
             Rendered below by the same engine and the same components the app uses, from
             the sample supplier statement and AP export. Every figure is computed live on
             this page.
@@ -353,14 +353,14 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
           </div>
 
           <div className="mt-16 border-t border-line pt-12">
-            <div className="max-w-3xl">
-              <p className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-pine shadow-xs">
+            <div className="max-w-4xl">
+              <p className="inline-flex items-center rounded-full bg-white px-4 py-1 text-[13px] font-bold uppercase tracking-[0.06em] text-pine shadow-xs">
                 Watch a real run
               </p>
-              <h3 className="mt-4 font-display text-3xl font-normal text-ink sm:text-4xl">
+              <h3 className="mt-4 font-display text-4xl font-normal text-ink sm:text-5xl">
                 From two files to a worked <em className="italic text-pine">exception queue.</em>
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+              <p className="mt-3 text-lg leading-relaxed text-ink-soft">
                 A real reconciliation, recorded in the app: upload a supplier statement
                 and an AP export, reconcile, and review the exceptions &mdash; each with
                 its evidence, the context carried from the AP export, and the drafted
@@ -368,7 +368,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
               </p>
             </div>
             <video
-              className="mt-8 w-full max-w-4xl rounded-2xl border border-line bg-white shadow-[0_12px_32px_rgba(13,21,48,0.08)]"
+              className="mt-8 w-full max-w-5xl rounded-2xl border border-line bg-white shadow-[0_12px_32px_rgba(13,21,48,0.08)]"
               src="/demo-run.mp4"
               poster="/demo-run-poster.jpg"
               controls
@@ -384,18 +384,18 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* Monthly workflow: batch, history, recurring */}
       <section id="monthly" className="scroll-mt-6 border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead
             eyebrow="Month after month"
             title="Built for the close that comes back"
             accent="every month"
           />
-          <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-4xl text-lg leading-relaxed text-ink-soft">
             A statement reconciliation is rarely a one-off. TieOut treats it as the
             recurring control it is &mdash; across your whole supplier list, and across
             closes.
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
             {[
               {
                 title: 'Batch runs',
@@ -410,23 +410,23 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 body: 'An exception still open from the previous saved run is flagged: \u201cRecurring \u2014 also open on the \u2026 run\u201d. Items you resolved or accepted stay resolved. The statement stops being re-discovered from scratch every close \u2014 you see exactly what has been sitting there since last month.',
               },
             ].map((p) => (
-              <div key={p.title} className="editorial-card p-7">
-                <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+              <div key={p.title} className="editorial-card p-8">
+                <h3 className="text-xl font-bold text-ink">{p.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">{p.body}</p>
               </div>
             ))}
           </div>
-          <div className="editorial-card mt-10 max-w-xl p-6">
+          <div className="editorial-card mt-10 max-w-2xl p-7">
             <p className="text-xs font-bold uppercase tracking-[0.06em] text-pine">
               How it looks in the queue
             </p>
-            <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink">
+            <p className="mt-3 flex flex-wrap items-center gap-2.5 text-base text-ink">
               <span className="font-semibold">Invoice missing from your ledger</span>
-              <span className="whitespace-nowrap rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">
+              <span className="whitespace-nowrap rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
                 Recurring &mdash; also open on the 2026-08-31 run
               </span>
             </p>
-            <p className="mt-2 text-xs text-ink-faint">
+            <p className="mt-2.5 text-sm text-ink-faint">
               Carried forward automatically from your saved run history &mdash; all in your browser.
             </p>
           </div>
@@ -435,20 +435,20 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* Invoices on hold */}
       <section id="holds" className="scroll-mt-6 border-b border-line bg-cream">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead
             eyebrow="New — for buyers & AP"
             title="Invoices on hold, worked"
             accent="supplier by supplier"
           />
-          <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-4xl text-lg leading-relaxed text-ink-soft">
             Every ERP puts invoices on hold &mdash; short receipts, price variances, tax
             differences, approval and administrative holds &mdash; and working them is a
             manual grind of reading hold reasons, writing supplier emails, and chasing
             proof. Drop your Invoices On Hold report into the holds workbench and TieOut
             does the legwork.
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 title: 'Supplier-wise hold queue',
@@ -467,14 +467,14 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 body: 'Unanswered requests show their age with a one-click follow-up draft. When the supplier\u2019s proof document arrives, AI reads it and the deterministic engine compares quantities \u2014 every action lands in a per-invoice activity log, exported in the hold pack.',
               },
             ].map((p) => (
-              <div key={p.title} className="editorial-card p-6">
-                <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+              <div key={p.title} className="editorial-card p-7">
+                <h3 className="text-xl font-bold text-ink">{p.title}</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-ink-soft">{p.body}</p>
               </div>
             ))}
           </div>
-          <div className="editorial-card mt-10 flex flex-wrap items-center justify-between gap-6 p-6">
-            <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
+          <div className="editorial-card mt-10 flex flex-wrap items-center justify-between gap-6 p-7">
+            <p className="max-w-3xl text-base leading-relaxed text-ink-soft">
               <span className="font-semibold text-ink">You stay in control:</span> the
               report is processed in your browser, no email is ever sent automatically,
               and releasing the hold happens in your ERP &mdash; by you, with the
@@ -483,7 +483,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
             <button
               type="button"
               onClick={onOpenHolds}
-              className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
+              className="btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-base font-semibold"
             >
               Open the holds workbench <span aria-hidden="true">→</span>
             </button>
@@ -493,13 +493,13 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* Who it's for */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead
             eyebrow="Who it's for"
             title="For the teams still reconciling statements in"
             accent="spreadsheets"
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
             {[
               {
                 title: 'Controllers',
@@ -514,17 +514,17 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 body: 'Clearing supplier statements across many clients — each run is self-contained and shareable with a link.',
               },
             ].map((p) => (
-              <div key={p.title} className="editorial-card p-7">
-                <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+              <div key={p.title} className="editorial-card p-8">
+                <h3 className="text-xl font-bold text-ink">{p.title}</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-ink-soft">{p.body}</p>
               </div>
             ))}
           </div>
           <div className="mt-14 border-t border-line pt-8">
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-pine">
+            <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-pine">
               When it earns its keep
             </p>
-            <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[15px] text-ink-soft sm:grid-cols-2">
+            <ul className="mt-4 grid gap-x-10 gap-y-3 text-base text-ink-soft sm:grid-cols-2">
               {[
                 'Month-end close — clearing supplier statements before sign-off',
                 'Duplicate prevention — catching double-entered or double-paid invoices',
@@ -546,32 +546,32 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* Formats & privacy */}
       <section id="privacy" className="scroll-mt-6 border-b border-line bg-cream">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead eyebrow="No IT project" title="Your files," accent="your browser" />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="editorial-card p-8">
-              <h3 className="text-lg font-bold text-ink">
+          <div className="mt-12 grid gap-7 md:grid-cols-2">
+            <div className="editorial-card p-8 sm:p-9">
+              <h3 className="text-xl font-bold text-ink">
                 No ERP integration required
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-3.5 text-base leading-relaxed text-ink-soft">
                 Works with the files you already have: PDF and scanned statements (read
                 for you by AI), plus Excel (.xlsx, .xls), CSV, TSV, and
                 semicolon-delimited exports from any ERP or accounting system. No
                 connectors, no IT project, no credentials &mdash; export, upload,
                 reconcile.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-4 text-base leading-relaxed text-ink-soft">
                 Each statement line needs a reference, date, type, and amount; each ledger
                 line needs the supplier, reference, date, type, original amount, and open
                 (remaining) amount. Column names don&rsquo;t have to match &mdash; AI maps
                 them for you.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-4 text-base leading-relaxed text-ink-soft">
                 Extra AP columns in your export &mdash; due dates, AP comments, hold
                 reasons, payment details &mdash; are carried through into the review and
                 exports as evidence.
               </p>
-              <p className="mt-4 text-sm text-ink-soft">
+              <p className="mt-4 text-base text-ink-soft">
                 Want to see the expected shape?{' '}
                 <button
                   type="button"
@@ -591,18 +591,18 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 &nbsp;&mdash; the same files behind the sample run.
               </p>
             </div>
-            <div className="editorial-card p-8">
-              <h3 className="text-lg font-bold text-ink">
+            <div className="editorial-card p-8 sm:p-9">
+              <h3 className="text-xl font-bold text-ink">
                 Your ledger never leaves your browser
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-3.5 text-base leading-relaxed text-ink-soft">
                 Parsing, matching, and every calculation run locally on your machine.
                 Your AP ledger and any Excel or CSV statement are never uploaded. A PDF
                 or image statement makes one trip to the server to be read into lines,
                 then is discarded &mdash; never stored. Nothing is ever written to your
                 ERP or sent on your behalf.
               </p>
-              <a href="#security" className="link-bold mt-5 inline-block text-sm">
+              <a href="#security" className="link-bold mt-6 inline-block text-base">
                 Read the full security &amp; data-handling page
               </a>
             </div>
@@ -611,36 +611,36 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
       </section>
 
       {/* Trust strip */}
-      <section className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <div aria-hidden="true" className="double-rule mx-auto w-16 text-pine" />
-        <p className="mt-8 font-display text-3xl font-normal leading-snug text-ink sm:text-[2.35rem]">
+      <section className="mx-auto max-w-5xl px-6 py-24 text-center lg:px-12">
+        <div aria-hidden="true" className="double-rule mx-auto w-20 text-pine" />
+        <p className="mt-8 font-display text-4xl font-normal leading-snug text-ink sm:text-[2.75rem]">
           Built for controllers who need to trust the number: the same two files always
           produce the same findings, the same bridge, the{' '}
           <em className="italic text-pine">same email.</em>
         </p>
-        <p className="mt-4 text-sm text-ink-soft">
+        <p className="mt-4 text-base text-ink-soft">
           Uncertain matches are surfaced for human review, never quietly applied.
         </p>
       </section>
 
       {/* Pricing */}
       <section ref={pricingRef} id="pricing" className="scroll-mt-6 border-t border-line bg-cream">
-        <div className="mx-auto max-w-5xl px-6 py-24">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
           <SectionHead eyebrow="Pricing" title="Simple pricing," accent="no surprises" center />
-          <div className="mx-auto mt-12 grid max-w-3xl gap-8 text-left md:grid-cols-2 md:gap-6">
+          <div className="mx-auto mt-14 grid max-w-5xl gap-8 text-left md:grid-cols-2">
             {/* Solo */}
-            <div className="editorial-card p-8 ring-2 ring-pine shadow-[0_14px_36px_rgba(37,99,235,0.12)]">
+            <div className="editorial-card p-9 ring-2 ring-pine shadow-[0_14px_36px_rgba(37,99,235,0.12)]">
               <div className="flex items-baseline justify-between">
-                <span className="text-base font-bold text-ink">Solo</span>
-                <span className="rounded-full bg-moss px-2.5 py-0.5 text-xs font-semibold text-pine">
+                <span className="text-lg font-bold text-ink">Solo</span>
+                <span className="rounded-full bg-moss px-3 py-1 text-xs font-semibold text-pine">
                   Most popular
                 </span>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <p className="font-display text-5xl font-normal text-ink">$49</p>
-                <p className="text-sm text-ink-soft">/ month</p>
+                <p className="font-display text-6xl font-normal text-ink">$49</p>
+                <p className="text-base text-ink-soft">/ month</p>
               </div>
-              <ul className="mt-6 divide-y divide-line text-sm text-ink-soft">
+              <ul className="mt-6 divide-y divide-line text-base text-ink-soft">
                 {[
                   'Unlimited reconciliations & batch runs (Excel, CSV, TSV — all in your browser)',
                   '25 AI statement reads / month (PDF & scanned statements)',
@@ -648,38 +648,38 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                   'Run history, recurring-exception tracking, drafted supplier emails',
                   'Excel exception exports, audit packs, shareable runs',
                 ].map((item) => (
-                  <li key={item} className="flex items-baseline gap-2.5 py-2.5">
+                  <li key={item} className="flex items-baseline gap-2.5 py-3">
                     <span aria-hidden="true" className="shrink-0 font-bold text-mint">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
               <div aria-hidden="true" className="double-rule mt-5 text-ink/30" />
-              <p className="mt-4 text-sm font-bold text-pine">
+              <p className="mt-4 text-base font-bold text-pine">
                 14-day free trial — no card required
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-faint">
+              <p className="mt-2 text-sm leading-relaxed text-ink-faint">
                 Full access during the trial, including AI statement reading and
                 summaries — nothing is charged automatically.
               </p>
               <button
                 type="button"
                 onClick={onOpenApp}
-                className="btn-primary mt-6 w-full px-4 py-3 text-sm font-semibold"
+                className="btn-primary mt-6 w-full px-5 py-3.5 text-base font-semibold"
               >
                 Start free trial →
               </button>
             </div>
             {/* Team / Firm */}
-            <div className="editorial-card p-8">
+            <div className="editorial-card p-9">
               <div className="flex items-baseline justify-between">
-                <span className="text-base font-bold text-ink">Team &amp; Firm</span>
-                <span className="text-xs font-semibold text-ink-faint">By agreement</span>
+                <span className="text-lg font-bold text-ink">Team &amp; Firm</span>
+                <span className="text-sm font-semibold text-ink-faint">By agreement</span>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
-                <p className="font-display text-5xl font-normal text-ink">Let&rsquo;s talk</p>
+                <p className="font-display text-6xl font-normal text-ink">Let&rsquo;s talk</p>
               </div>
-              <ul className="mt-6 divide-y divide-line text-sm text-ink-soft">
+              <ul className="mt-6 divide-y divide-line text-base text-ink-soft">
                 {[
                   'Everything in Solo',
                   'Multiple users',
@@ -687,29 +687,29 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                   'Onboarding for your statement and export formats',
                   'Priority support',
                 ].map((item) => (
-                  <li key={item} className="flex items-baseline gap-2.5 py-2.5">
+                  <li key={item} className="flex items-baseline gap-2.5 py-3">
                     <span aria-hidden="true" className="shrink-0 font-bold text-mint">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
               <div aria-hidden="true" className="double-rule mt-5 text-ink/30" />
-              <p className="mt-4 text-sm font-bold text-pine">
+              <p className="mt-4 text-base font-bold text-pine">
                 For AP teams and accounting firms
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-faint">
+              <p className="mt-2 text-sm leading-relaxed text-ink-faint">
                 Tell us how many statements you clear a month and we&rsquo;ll come
                 back with a price.
               </p>
               <a
                 href="#contact"
-                className="mt-6 block w-full rounded-full border-2 border-pine px-4 py-3 text-center text-sm font-semibold text-pine transition-colors hover:bg-moss"
+                className="mt-6 block w-full rounded-full border-2 border-pine px-5 py-3.5 text-center text-base font-semibold text-pine transition-colors hover:bg-moss"
               >
                 Contact us
               </a>
             </div>
           </div>
-          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-ink-faint">
+          <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-ink-faint">
             Reconciliation itself runs in your browser and is never metered. The AI
             statement-read allowance covers PDF and scanned statements, which are read
             server-side — spreadsheet statements don&rsquo;t count against it.
@@ -725,13 +725,13 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
       {/* Final bright CTA */}
       <section className="hero-sunlit border-t border-line">
-        <div className="mx-auto max-w-4xl px-6 py-24">
-          <div className="editorial-card rounded-3xl px-8 py-14 text-center shadow-[0_16px_44px_rgba(13,21,48,0.08)] sm:px-12">
-            <h2 className="font-display text-4xl font-normal leading-[1.08] text-ink sm:text-5xl">
+        <div className="mx-auto max-w-5xl px-6 py-24 lg:px-12">
+          <div className="editorial-card rounded-3xl px-8 py-14 text-center shadow-[0_16px_44px_rgba(13,21,48,0.08)] sm:px-14">
+            <h2 className="font-display text-4xl font-normal leading-[1.08] text-ink sm:text-[3.5rem]">
               Find out why it doesn&rsquo;t match &mdash;{' '}
               <em className="italic text-pine">in minutes.</em>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
               Try the sample reconciliation immediately or upload your own statement and AP
               export. No signup required for your first run.
             </p>
@@ -739,14 +739,14 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
               <button
                 type="button"
                 onClick={onOpenApp}
-                className="btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-semibold"
+                className="btn-primary inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold"
               >
                 Reconcile a statement <span aria-hidden="true">→</span>
               </button>
               <button
                 type="button"
                 onClick={onSampleRun}
-                className="link-bold text-[15px]"
+                className="link-bold text-base"
               >
                 See a sample run
               </button>
@@ -754,8 +754,8 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
           </div>
         </div>
         <footer className="border-t border-line bg-white/80">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-ink-faint sm:flex-row">
-            <span className="text-sm font-bold tracking-[0.04em] text-ink">
+          <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-2 px-6 py-7 text-sm text-ink-faint sm:flex-row lg:px-12">
+            <span className="text-base font-bold tracking-[0.04em] text-ink">
               TIEOUT <span className="text-pine">AP</span> — tieoutap.com
             </span>
             <span className="flex flex-wrap items-center justify-center gap-4">

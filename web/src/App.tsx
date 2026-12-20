@@ -253,36 +253,36 @@ export default function App() {
   return (
     <div className="min-h-screen bg-cream/60 text-ink">
       <header className="border-b border-line bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-y-2 px-6 py-4">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-y-2 px-6 py-4 lg:px-10">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={goHome}
-              className="flex items-center gap-2.5 text-left"
+              className="flex items-center gap-3 text-left"
               title="Back to home page"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine text-sm font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine text-base font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
                 TA
               </span>
-              <span className="text-[15px] font-bold tracking-[0.06em] text-ink hover:text-pine">
+              <span className="text-lg font-bold tracking-[0.05em] text-ink hover:text-pine">
                 TIEOUT <span className="text-pine">AP</span>
               </span>
             </button>
-            <span className="hidden rounded-full bg-moss px-2.5 py-0.5 text-xs font-semibold text-pine md:inline">
+            <span className="hidden rounded-full bg-moss px-3 py-1 text-xs font-semibold text-pine md:inline">
               Statement reconciliation
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={goHome}
-              className="rounded-full px-3 py-1.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-moss hover:text-pine"
+              className="rounded-full px-3.5 py-2 text-[15px] font-semibold text-ink-soft transition-colors hover:bg-moss hover:text-pine"
             >
               &larr; Home
             </button>
             {authEnabled && session && (
               <>
-                <span className="hidden text-sm text-ink-faint sm:inline">
+                <span className="hidden text-[15px] text-ink-faint sm:inline">
                   {session.user.email}
                 </span>
                 <button
@@ -292,7 +292,7 @@ export default function App() {
                     setShowAuth(false)
                     signOut()
                   }}
-                  className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-pine hover:text-pine"
+                  className="rounded-full border border-line bg-white px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:border-pine hover:text-pine"
                 >
                   Sign out
                 </button>
@@ -303,7 +303,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => downloadAuditPackXlsx(run)}
-                className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-pine hover:text-pine"
+                className="rounded-full border border-line bg-white px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:border-pine hover:text-pine"
                 title="Download the full run as a spreadsheet: summary, exceptions, matches, bridge, and both inputs"
               >
                 Audit pack
@@ -311,14 +311,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={copyLink}
-                className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-pine hover:text-pine"
+                className="rounded-full border border-line bg-white px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:border-pine hover:text-pine"
               >
                 {linkCopied ? 'Link copied' : 'Copy run link'}
               </button>
               <button
                 type="button"
                 onClick={reset}
-                className="btn-primary px-4 py-1.5 text-sm font-semibold"
+                className="btn-primary px-5 py-2 text-[15px] font-semibold"
               >
                 New run
               </button>
@@ -328,7 +328,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto max-w-[1400px] px-6 py-8 lg:px-10">
         {!run ? (
           authEnabled && !session ? (
             authLoading ? (
@@ -372,7 +372,7 @@ export default function App() {
               </div>
             ) : (
               <div className="space-y-5">
-                <p className="mx-auto max-w-3xl rounded-2xl border border-pine/20 bg-moss/80 px-5 py-3.5 text-sm text-ink">
+                <p className="w-full rounded-2xl border border-pine/20 bg-moss/80 px-6 py-4 text-base text-ink">
                   Trying without an account &mdash; you get one free reconciliation
                   with your own files. Nothing you upload leaves your browser.{' '}
                   <button
@@ -403,11 +403,11 @@ export default function App() {
                 ) : (
                   <>
                     <UploadPanel onRun={startOwnFiles} error={error} />
-                    <p className="mx-auto mt-3 max-w-3xl flex flex-wrap justify-end gap-x-6 gap-y-1">
+                    <p className="mt-3 flex w-full flex-wrap justify-end gap-x-6 gap-y-1">
                       <button
                         type="button"
                         onClick={() => setMode('batch')}
-                        className="text-sm text-ink-faint underline decoration-dotted underline-offset-4 hover:text-pine"
+                        className="text-[15px] text-ink-faint underline decoration-dotted underline-offset-4 hover:text-pine"
                       >
                         Several suppliers to reconcile? Switch to batch mode &rarr;
                       </button>
@@ -473,7 +473,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mx-auto max-w-5xl px-6 pb-8 text-xs text-ink-faint">
+      <footer className="mx-auto max-w-[1400px] px-6 pb-8 text-sm text-ink-faint lg:px-10">
         TieOut AP never writes to your ERP, holds no credentials, and sends nothing on
         your behalf. Reconciliation and hold processing run entirely in your browser.
       </footer>
