@@ -117,7 +117,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine text-base font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
             TA
           </span>
-          <span className="text-lg font-bold tracking-[0.05em] text-ink">
+          <span className="whitespace-nowrap text-base font-bold tracking-[0.05em] text-ink sm:text-lg">
             TIEOUT <span className="text-pine">AP</span>
           </span>
         </span>
@@ -178,7 +178,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <button
             type="button"
             onClick={onOpenApp}
-            className="btn-primary px-6 py-2.5 text-[15px] font-semibold"
+            className="btn-primary whitespace-nowrap px-4 py-2 text-sm font-semibold sm:px-6 sm:py-2.5 sm:text-[15px]"
           >
             Open the app
           </button>

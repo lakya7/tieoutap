@@ -152,29 +152,20 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
   return (
     <div className="bg-paper text-ink">
-      {/* Sunlit Hero */}
-      <div className="hero-sunlit border-b border-line">
+      {/* Sunlit Full-Bleed Hero (RefundTiq-inspired) */}
+      <div className="hero-photo flex min-h-[760px] flex-col border-b border-line lg:min-h-[840px]">
         <header>
           <LandingNav onOpenApp={onOpenApp} onSampleRun={onSampleRun} />
         </header>
 
-        <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 pb-16 pt-12 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:pt-16">
-          <div className="lg:col-span-7">
-            <p className="inline-flex items-center rounded-full bg-white/90 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-pine shadow-[0_2px_10px_rgba(13,21,48,0.06)]">
-              Supplier statement reconciliation
-            </p>
-            <h1 className="mt-5 font-serif text-[2.75rem] font-bold leading-[1.03] tracking-[-0.02em] text-ink sm:text-[4rem] lg:text-[4.55rem]">
+        <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-start gap-10 px-6 pb-8 pt-10 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:pt-16">
+          <div className="lg:col-span-7 lg:pt-6">
+            <h1 className="font-serif text-[2.85rem] font-bold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[4.25rem] lg:text-[4.9rem]">
               Know exactly why your supplier balance{' '}
               <em className="italic text-pine">doesn&rsquo;t match.</em>
             </h1>
-            <p className="mt-6 text-xl font-semibold text-ink/85 sm:text-[22px]">
+            <p className="mt-6 text-xl font-semibold text-ink/90 sm:text-[22px]">
               Match it. Explain it. Tie it out to the penny.
-            </p>
-            <p className="mt-3.5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              Upload the supplier statement and your AP export &mdash; TieOut matches
-              every line in your browser, classifies every difference with supporting
-              evidence, and proves the remaining variance is 0.00 &mdash; or tells you
-              plainly that it is not.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
@@ -188,7 +179,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 Reconcile your own statement
               </button>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2.5 text-[15px] text-ink-soft">
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-[15px] font-medium text-ink-soft">
               {[
                 'No ERP integration required',
                 'AI reads PDF statements',
@@ -201,19 +192,19 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
               ))}
             </ul>
           </div>
-          <div className="flex min-w-0 justify-center lg:col-span-5 lg:justify-end">
+          <div className="flex min-w-0 justify-center lg:col-span-5 lg:justify-end lg:pt-40">
             <HeroDemo onSampleRun={onSampleRun} />
           </div>
         </div>
 
         {/* ERP compatibility strip (RefundTiq-style) */}
-        <div className="mx-auto max-w-[1600px] border-t border-line/70 px-6 py-9 text-center lg:px-12">
-          <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 text-base font-bold tracking-[0.02em] text-ink-soft">
+        <div className="mx-auto mt-auto w-full max-w-[1600px] px-6 pb-8 pt-6 text-center lg:px-14">
+          <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 text-base font-bold tracking-[0.02em] text-ink/80">
             {ERPS.map((erp) => (
               <span key={erp}>{erp}</span>
             ))}
           </div>
-          <p className="mt-3 text-sm text-ink-faint">
+          <p className="mt-3 text-sm text-ink-soft">
             Works with any ERP or accounting export. No connectors or credentials needed.
           </p>
         </div>
