@@ -46,14 +46,14 @@ function FileChip({
       }`}
       style={{ transitionDelay: show ? delay : '0ms' }}
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-moss text-[11px] font-bold text-pine">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-moss text-xs font-bold text-pine">
         {kind}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-semibold text-ink">{name}</p>
-        <p className="text-xs text-ink-faint">{label}</p>
+        <p className="truncate text-sm font-semibold text-ink">{name}</p>
+        <p className="text-xs text-ink-faint sm:text-[13px]">{label}</p>
       </div>
-      <p className="shrink-0 font-mono text-xs font-semibold text-ink">{amount}</p>
+      <p className="shrink-0 font-mono text-sm font-semibold text-ink">{amount}</p>
     </div>
   )
 }
@@ -79,10 +79,10 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
   }
 
   return (
-    <div className="w-full max-w-md">
-      <div className="glass-card rounded-2xl p-5">
+    <div className="w-full max-w-xl">
+      <div className="glass-card rounded-2xl p-6 sm:p-7">
         {/* Stage indicator */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {STAGES.map((name, i) => (
             <button
               key={name}
@@ -90,7 +90,7 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
               onClick={() => selectStage(i)}
               aria-label={`Show step ${i + 1}: ${name}`}
               aria-pressed={i === stage}
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-300 motion-reduce:transition-none ${
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors duration-300 motion-reduce:transition-none ${
                 i === stage
                   ? 'bg-pine text-white shadow-[0_4px_12px_rgba(37,99,235,0.28)]'
                   : 'bg-sky/70 text-ink-soft hover:bg-moss hover:text-pine'
@@ -100,24 +100,24 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
               <span className="hidden sm:inline">{name}</span>
             </button>
           ))}
-          <span className="ml-auto rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-semibold text-mint">
+          <span className="ml-auto rounded-full bg-mint-soft px-3 py-1 text-xs font-semibold text-mint">
             Live demo
           </span>
         </div>
 
-        <div className="relative mt-4 h-[304px] overflow-hidden">
+        <div className="relative mt-5 h-[348px] overflow-hidden">
           {/* Stage 1: Upload */}
           <div
             aria-hidden={stage !== 0}
             inert={stage !== 0}
-            className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
-              stage === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'
+            className={`absolute inset-0 motion-reduce:transition-none ${
+              stage === 0 ? 'opacity-100 transition-opacity duration-300' : 'pointer-events-none opacity-0'
             }`}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Two files in
             </p>
-            <div className="mt-3 space-y-3">
+            <div className="mt-3.5 space-y-3.5">
               <FileChip
                 name="meridian_statement.pdf"
                 kind="PDF"
@@ -136,7 +136,7 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
               />
             </div>
             <div
-              className={`mt-4 flex justify-between rounded-xl border border-amber-200 bg-amber-50 p-3.5 font-mono text-xs font-semibold text-amber-800 transition-all duration-500 motion-reduce:transition-none ${
+              className={`mt-5 flex justify-between rounded-xl border border-amber-200 bg-amber-50 p-4 font-mono text-sm font-semibold text-amber-800 transition-all duration-500 motion-reduce:transition-none ${
                 stage === 0 ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
               }`}
               style={{ transitionDelay: stage === 0 ? '900ms' : '0ms' }}
@@ -150,18 +150,18 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
           <div
             aria-hidden={stage !== 1}
             inert={stage !== 1}
-            className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
-              stage === 1 ? 'opacity-100' : 'pointer-events-none opacity-0'
+            className={`absolute inset-0 motion-reduce:transition-none ${
+              stage === 1 ? 'opacity-100 transition-opacity duration-300' : 'pointer-events-none opacity-0'
             }`}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Deterministic matching — no AI in the numbers
             </p>
-            <div className="mt-3 space-y-2">
+            <div className="mt-3.5 space-y-2.5">
               {MATCH_ROWS.map(([ref, amount], i) => (
                 <div
                   key={ref}
-                  className={`flex items-center justify-between rounded-xl border border-line bg-white px-3.5 py-2 font-mono text-xs transition-all duration-400 motion-reduce:transition-none ${
+                  className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs transition-all duration-400 motion-reduce:transition-none sm:px-4 sm:py-2.5 sm:text-sm ${
                     stage === 1 ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'
                   }`}
                   style={{ transitionDelay: stage === 1 ? `${150 + i * 350}ms` : '0ms' }}
@@ -185,18 +185,18 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
           <div
             aria-hidden={stage !== 2}
             inert={stage !== 2}
-            className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
-              stage === 2 ? 'opacity-100' : 'pointer-events-none opacity-0'
+            className={`absolute inset-0 motion-reduce:transition-none ${
+              stage === 2 ? 'opacity-100 transition-opacity duration-300' : 'pointer-events-none opacity-0'
             }`}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Every difference, named in AP language
             </p>
-            <div className="mt-3 space-y-2">
+            <div className="mt-3.5 space-y-2">
               {FINDINGS.map(([label, amount], i) => (
                 <div
                   key={label}
-                  className={`flex justify-between rounded-lg bg-cream/70 px-3 py-1.5 font-mono text-xs transition-all duration-400 motion-reduce:transition-none sm:text-[13px] ${
+                  className={`flex justify-between rounded-lg bg-cream/70 px-3.5 py-2 font-mono text-sm transition-all duration-400 motion-reduce:transition-none ${
                     stage === 2 ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
                   }`}
                   style={{ transitionDelay: stage === 2 ? `${150 + i * 300}ms` : '0ms' }}
@@ -216,14 +216,14 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
           <div
             aria-hidden={stage !== 3}
             inert={stage !== 3}
-            className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
-              stage === 3 ? 'opacity-100' : 'pointer-events-none opacity-0'
+            className={`absolute inset-0 motion-reduce:transition-none ${
+              stage === 3 ? 'opacity-100 transition-opacity duration-300' : 'pointer-events-none opacity-0'
             }`}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               The bridge ties exactly
             </p>
-            <dl className="mt-3 space-y-1.5 font-mono text-xs sm:text-sm">
+            <dl className="mt-4 space-y-2 font-mono text-sm sm:text-[15px]">
               <div className="flex justify-between text-ink-soft">
                 <dt className="font-sans">Supplier statement balance</dt>
                 <dd>59,165.00</dd>
@@ -232,7 +232,7 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
                 <dt className="font-sans">Your AP ledger balance</dt>
                 <dd>34,696.00</dd>
               </div>
-              <div className="flex justify-between border-t border-line pt-1.5 font-semibold text-ink">
+              <div className="flex justify-between border-t border-line pt-2 font-semibold text-ink">
                 <dt className="font-sans">Difference</dt>
                 <dd>24,469.00</dd>
               </div>
@@ -242,19 +242,19 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
               </div>
             </dl>
             <div
-              className={`mt-5 rounded-xl border border-mint/25 bg-mint-soft p-4 transition-all motion-reduce:transition-none ${
+              className={`mt-6 rounded-xl border border-mint/25 bg-mint-soft p-4 transition-all motion-reduce:transition-none ${
                 animate ? 'duration-500' : ''
               } ${stage === 3 ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
               style={{ transitionDelay: stage === 3 && animate ? '600ms' : '0ms' }}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-[#067647]">Unexplained</span>
-                <span className="font-display text-2xl font-normal text-[#067647]">0.00</span>
+                <span className="text-base font-bold text-[#067647]">Unexplained</span>
+                <span className="font-display text-3xl font-normal text-[#067647]">0.00</span>
               </div>
               <div aria-hidden="true" className="double-rule mt-1 text-[#067647]/50" />
             </div>
             <p
-              className={`mt-3 text-xs text-ink-faint transition-opacity duration-500 motion-reduce:transition-none ${
+              className={`mt-3.5 text-sm text-ink-faint transition-opacity duration-500 motion-reduce:transition-none ${
                 stage === 3 ? 'opacity-100' : 'opacity-0'
               }`}
               style={{ transitionDelay: stage === 3 && animate ? '1100ms' : '0ms' }}
@@ -264,11 +264,11 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
           </div>
         </div>
       </div>
-      <div className="mt-3.5 text-center">
+      <div className="mt-4 text-center">
         <button
           type="button"
           onClick={onSampleRun}
-          className="text-sm font-semibold text-pine transition-colors hover:text-pine-deep"
+          className="text-[15px] font-semibold text-pine transition-colors hover:text-pine-deep"
         >
           Explore this run live — real numbers, one click →
         </button>

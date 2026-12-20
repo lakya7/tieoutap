@@ -23,25 +23,25 @@ export function RunHistory({ onOpen }: { onOpen: (input: RunInput) => void }) {
   }
 
   return (
-    <div className="editorial-card mx-auto mt-6 max-w-3xl p-6 sm:p-7">
+    <div className="editorial-card mt-6 w-full p-7 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.06em] text-pine">
             Past runs
           </p>
-          <h3 className="mt-1 font-display text-2xl font-normal text-ink">
+          <h3 className="mt-1 font-display text-3xl font-normal text-ink">
             Reopen a previous reconciliation
           </h3>
         </div>
         <button
           type="button"
           onClick={clearHistory}
-          className="text-xs text-ink-faint underline decoration-dotted underline-offset-4 hover:text-pine"
+          className="text-sm text-ink-faint underline decoration-dotted underline-offset-4 hover:text-pine"
         >
           Clear history
         </button>
       </div>
-      <p className="mt-1 text-xs text-ink-faint">
+      <p className="mt-1.5 text-sm text-ink-faint">
         Saved in this browser only — reopening re-runs the same files through the
         deterministic engine.
       </p>

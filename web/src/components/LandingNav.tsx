@@ -111,26 +111,26 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
   }
 
   return (
-    <nav ref={navRef} className="relative mx-auto max-w-6xl px-6">
+    <nav ref={navRef} className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
       <div className="flex items-center justify-between py-5">
-        <span className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine text-sm font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
+        <span className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine text-base font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
             TA
           </span>
-          <span className="text-[15px] font-bold tracking-[0.06em] text-ink">
+          <span className="text-lg font-bold tracking-[0.05em] text-ink">
             TIEOUT <span className="text-pine">AP</span>
           </span>
         </span>
 
         {/* Desktop menu */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           {MENUS.map((menu) => (
             <button
               key={menu.id}
               type="button"
               aria-expanded={open === menu.id}
               onClick={() => setOpen((o) => (o === menu.id ? null : menu.id))}
-              className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-base font-medium transition-colors ${
                 open === menu.id
                   ? 'bg-moss text-pine font-semibold'
                   : 'text-ink-soft hover:bg-moss/70 hover:text-pine'
@@ -154,14 +154,14 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <a
             href="#pricing"
             onClick={closeAll}
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-moss/70 hover:text-pine"
+            className="rounded-full px-4 py-2 text-base font-medium text-ink-soft transition-colors hover:bg-moss/70 hover:text-pine"
           >
             Pricing
           </a>
           <a
             href="#contact"
             onClick={closeAll}
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-moss/70 hover:text-pine"
+            className="rounded-full px-4 py-2 text-base font-medium text-ink-soft transition-colors hover:bg-moss/70 hover:text-pine"
           >
             Contact
           </a>
@@ -171,14 +171,14 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <button
             type="button"
             onClick={onSampleRun}
-            className="hidden rounded-full border border-line bg-white/80 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-pine hover:text-pine sm:block"
+            className="hidden rounded-full border border-line bg-white/85 px-5 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-pine hover:text-pine sm:block"
           >
             See a sample run
           </button>
           <button
             type="button"
             onClick={onOpenApp}
-            className="btn-primary px-5 py-2 text-sm font-semibold"
+            className="btn-primary px-6 py-2.5 text-[15px] font-semibold"
           >
             Open the app
           </button>
@@ -220,7 +220,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           open === menu.id && (
             <div
               key={menu.id}
-              className="absolute left-0 right-0 top-full z-20 hidden px-6 md:block"
+              className="absolute left-0 right-0 top-full z-20 hidden px-6 lg:px-12 md:block"
             >
               <div className="grid grid-cols-2 gap-x-8 gap-y-6 rounded-2xl border border-line bg-paper p-8 shadow-xl shadow-ink/10 lg:grid-cols-4">
                 {menu.items.map((item) => (

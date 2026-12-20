@@ -318,19 +318,19 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="w-full space-y-6">
       {/* Bright welcome strip (RefundTiq app.css inspired) */}
-      <div className="app-welcome px-6 py-6 sm:px-7">
-        <h2 className="font-display text-3xl font-normal leading-tight text-ink sm:text-[2.15rem]">
+      <div className="app-welcome px-7 py-7 sm:px-9">
+        <h2 className="font-display text-3xl font-normal leading-tight text-ink sm:text-[2.55rem]">
           Start a <em className="italic text-pine">reconciliation run</em>
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+        <p className="mt-2.5 max-w-4xl text-base leading-relaxed text-ink-soft">
           Upload the supplier statement and your AP open-items export. Reconciliation runs
           in your browser. Server trips are opt-in and minimal: a PDF or image statement is
           read into lines then discarded, and AI column mapping sends only the header row
           plus three sample values — never the file.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2.5">
           {[
             ['1', 'Upload files', false],
             ['2', 'Match & classify', false],
@@ -338,10 +338,10 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
           ].map(([num, label, done]) => (
             <span
               key={String(label)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink shadow-[0_2px_8px_rgba(13,21,48,0.06)]"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-ink shadow-[0_2px_8px_rgba(13,21,48,0.06)]"
             >
               <span
-                className={`inline-grid h-4.5 w-4.5 place-items-center rounded-full text-[11px] font-bold text-white ${
+                className={`inline-grid h-5 w-5 place-items-center rounded-full text-xs font-bold text-white ${
                   done ? 'bg-mint' : 'bg-pine'
                 }`}
               >
@@ -353,7 +353,7 @@ export function UploadPanel({ onRun, error, guest = false, onSignIn }: UploadPan
         </div>
       </div>
 
-      <div className="editorial-card p-6 sm:p-7">
+      <div className="editorial-card p-7 sm:p-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FileDrop
             label="Supplier statement (PDF, image, CSV or Excel)"
