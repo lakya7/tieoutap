@@ -41,17 +41,25 @@ export function AuthPanel({ onSampleRun }: AuthPanelProps) {
   }
 
   return (
-    <div className="mx-auto max-w-md border border-line bg-cream p-8">
-      <h2 className="font-serif text-2xl font-medium tracking-tight text-ink">
-        {mode === 'signin' ? 'Sign in to reconcile' : 'Create your account'}
+    <div className="editorial-card mx-auto max-w-md p-8">
+      <h2 className="font-display text-3xl font-normal text-ink">
+        {mode === 'signin' ? (
+          <>
+            Sign in to <em className="italic text-pine">reconcile</em>
+          </>
+        ) : (
+          <>
+            Create your <em className="italic text-pine">account</em>
+          </>
+        )}
       </h2>
-      <p className="mt-1 text-sm text-ink-soft">
+      <p className="mt-1.5 text-sm text-ink-soft">
         Your files still never leave the browser — the account only unlocks the
         reconciliation screen.
       </p>
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label htmlFor="auth-email" className="block font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">
+          <label htmlFor="auth-email" className="block text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
             Email
           </label>
           <input
@@ -60,11 +68,11 @@ export function AuthPanel({ onSampleRun }: AuthPanelProps) {
             type="email"
             required
             autoComplete="email"
-            className="mt-1 w-full border border-line bg-paper px-3 py-2 text-sm focus:border-pine focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-3.5 py-2.5 text-sm focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
           />
         </div>
         <div>
-          <label htmlFor="auth-password" className="block font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">
+          <label htmlFor="auth-password" className="block text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
             Password
           </label>
           <input
@@ -74,19 +82,19 @@ export function AuthPanel({ onSampleRun }: AuthPanelProps) {
             required
             minLength={6}
             autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-            className="mt-1 w-full border border-line bg-paper px-3 py-2 text-sm focus:border-pine focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-3.5 py-2.5 text-sm focus:border-pine focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/20"
           />
         </div>
         {error && (
-          <p className="border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-700">{error}</p>
+          <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{error}</p>
         )}
         {notice && (
-          <p className="border border-pine/30 bg-moss px-3 py-2 text-sm text-pine-deep">{notice}</p>
+          <p className="rounded-xl border border-mint/25 bg-mint-soft px-3.5 py-2.5 text-sm text-[#067647]">{notice}</p>
         )}
         <button
           type="submit"
           disabled={busy}
-          className="w-full btn-primary px-4 py-2 text-sm font-semibold disabled:opacity-60"
+          className="w-full btn-primary px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
         >
           {busy ? 'Working…' : mode === 'signin' ? 'Sign in' : 'Sign up'}
         </button>

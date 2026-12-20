@@ -251,8 +251,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-line">
+    <div className="min-h-screen bg-cream/60 text-ink">
+      <header className="border-b border-line bg-white/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-y-2 px-6 py-4">
           <div className="flex items-center gap-3">
             <button
@@ -261,22 +261,22 @@ export default function App() {
               className="flex items-center gap-2.5 text-left"
               title="Back to home page"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-gradient-to-br from-burgundy to-burgundy-soft font-serif text-sm font-semibold text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine text-sm font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]">
                 TA
               </span>
-              <span className="font-serif text-xl font-semibold uppercase tracking-[0.14em] text-ink hover:text-pine">
-                TieOut <span className="text-pine">AP</span>
+              <span className="text-[15px] font-bold tracking-[0.06em] text-ink hover:text-pine">
+                TIEOUT <span className="text-pine">AP</span>
               </span>
             </button>
-            <span className="hidden font-mono text-xs uppercase tracking-[0.2em] text-ink-faint md:inline">
+            <span className="hidden rounded-full bg-moss px-2.5 py-0.5 text-xs font-semibold text-pine md:inline">
               Statement reconciliation
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={goHome}
-              className="text-sm font-semibold text-ink-soft hover:text-pine"
+              className="rounded-full px-3 py-1.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-moss hover:text-pine"
             >
               &larr; Home
             </button>
@@ -292,7 +292,7 @@ export default function App() {
                     setShowAuth(false)
                     signOut()
                   }}
-                  className="border border-line bg-cream px-3 py-1.5 text-sm font-medium text-ink hover:border-ink-faint"
+                  className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-pine hover:text-pine"
                 >
                   Sign out
                 </button>
@@ -303,7 +303,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => downloadAuditPackXlsx(run)}
-                className="border border-line bg-cream px-3 py-1.5 text-sm font-medium text-ink hover:border-ink-faint"
+                className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-pine hover:text-pine"
                 title="Download the full run as a spreadsheet: summary, exceptions, matches, bridge, and both inputs"
               >
                 Audit pack
@@ -311,14 +311,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={copyLink}
-                className="border border-line bg-cream px-3 py-1.5 text-sm font-medium text-ink hover:border-ink-faint"
+                className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-pine hover:text-pine"
               >
                 {linkCopied ? 'Link copied' : 'Copy run link'}
               </button>
               <button
                 type="button"
                 onClick={reset}
-                className="btn-primary px-3 py-1.5 text-sm font-semibold"
+                className="btn-primary px-4 py-1.5 text-sm font-semibold"
               >
                 New run
               </button>
@@ -335,14 +335,14 @@ export default function App() {
               <p className="py-16 text-center text-sm text-ink-faint">Loading…</p>
             ) : mode === 'holds' && !showAuth ? (
               <div className="space-y-4">
-                <p className="border border-pine/30 bg-moss px-4 py-3 text-sm text-pine-deep">
+                <p className="rounded-2xl border border-pine/20 bg-moss/80 px-5 py-3.5 text-sm text-ink">
                   Trying the holds workbench without an account &mdash; you get one
                   free run with your own on-hold report. Nothing you upload leaves
                   your browser.{' '}
                   <button
                     type="button"
                     onClick={() => setShowAuth(true)}
-                    className="font-semibold underline hover:text-ink"
+                    className="font-semibold text-pine underline hover:text-pine-deep"
                   >
                     Sign in instead
                   </button>
@@ -356,12 +356,12 @@ export default function App() {
             ) : guestRunUsed || showAuth ? (
               <div className="space-y-4">
                 {guestRunUsed ? (
-                  <p className="mx-auto max-w-md border border-pine/30 bg-moss px-4 py-3 text-center text-sm text-pine-deep">
+                  <p className="mx-auto max-w-md rounded-2xl border border-pine/20 bg-moss/80 px-5 py-3.5 text-center text-sm text-ink">
                     You&rsquo;ve used your free run. Create a free account to keep
                     reconciling &mdash; 14-day trial, no card needed.
                   </p>
                 ) : mode === 'holds' ? (
-                  <p className="mx-auto max-w-md border border-pine/30 bg-moss px-4 py-3 text-center text-sm text-pine-deep">
+                  <p className="mx-auto max-w-md rounded-2xl border border-pine/20 bg-moss/80 px-5 py-3.5 text-center text-sm text-ink">
                     Sign in or create an account &mdash; 14-day free trial, no card
                     &mdash; and you&rsquo;ll land straight back in the holds
                     workbench.
@@ -371,14 +371,14 @@ export default function App() {
                 <RunHistory onOpen={start} />
               </div>
             ) : (
-              <div className="space-y-4">
-                <p className="border border-pine/30 bg-moss px-4 py-3 text-sm text-pine-deep">
+              <div className="space-y-5">
+                <p className="mx-auto max-w-3xl rounded-2xl border border-pine/20 bg-moss/80 px-5 py-3.5 text-sm text-ink">
                   Trying without an account &mdash; you get one free reconciliation
                   with your own files. Nothing you upload leaves your browser.{' '}
                   <button
                     type="button"
                     onClick={() => setShowAuth(true)}
-                    className="font-semibold underline hover:text-ink"
+                    className="font-semibold text-pine underline hover:text-pine-deep"
                   >
                     Sign in instead
                   </button>
@@ -450,16 +450,16 @@ export default function App() {
             )}
             <SummaryBar run={run} />
             {(!authEnabled || session) && <AiSummary key={runKey(run)} run={run} />}
-            <nav className="flex gap-1 border border-line bg-cream p-1">
+            <nav className="flex gap-1.5 rounded-full border border-line bg-white p-1.5 shadow-xs">
               {TABS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`flex-1 px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     tab === t.id
                       ? 'btn-primary'
-                      : 'text-ink-soft hover:bg-paper'
+                      : 'text-ink-soft hover:bg-moss/70 hover:text-pine'
                   }`}
                 >
                   {t.label}

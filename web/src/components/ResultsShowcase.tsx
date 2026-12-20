@@ -31,17 +31,17 @@ export function ResultsShowcase({ onSampleRun }: { onSampleRun: () => void }) {
   const findings = orderedFindings(run)
 
   return (
-    <div className="border border-line bg-cream shadow-[0_1px_0_rgba(28,39,33,0.06)]">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+    <div className="editorial-card overflow-hidden">
+      <div className="flex items-center gap-2 border-b border-line bg-cream/70 px-4 py-2.5">
         <span aria-hidden="true" className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
         </span>
-        <span className="ml-2 flex-1 truncate bg-paper px-3 py-1 font-mono text-xs text-ink-faint">
+        <span className="ml-2 flex-1 truncate rounded-full bg-white px-3 py-1 font-mono text-xs text-ink-faint">
           tieoutap.com — sample reconciliation
         </span>
-        <span className="shrink-0 rounded-full bg-moss px-2.5 py-0.5 text-xs font-semibold text-pine ring-1 ring-inset ring-pine/25">
+        <span className="shrink-0 rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-semibold text-[#067647]">
           Live output
         </span>
       </div>
@@ -49,7 +49,7 @@ export function ResultsShowcase({ onSampleRun }: { onSampleRun: () => void }) {
       <div className="space-y-4 p-4 sm:p-6">
         <SummaryBar run={run} />
 
-        <div className="border border-line bg-paper">
+        <div className="overflow-hidden rounded-xl border border-line bg-paper">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
