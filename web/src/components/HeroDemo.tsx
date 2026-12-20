@@ -161,7 +161,7 @@ export function HeroDemo({ onSampleRun }: HeroDemoProps) {
               {MATCH_ROWS.map(([ref, amount], i) => (
                 <div
                   key={ref}
-                  className={`flex items-center justify-between rounded-xl border border-line bg-white px-4 py-2.5 font-mono text-sm transition-all duration-400 motion-reduce:transition-none ${
+                  className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs transition-all duration-400 motion-reduce:transition-none sm:px-4 sm:py-2.5 sm:text-sm ${
                     stage === 1 ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'
                   }`}
                   style={{ transitionDelay: stage === 1 ? `${150 + i * 350}ms` : '0ms' }}
