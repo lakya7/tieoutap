@@ -113,7 +113,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
   return (
     <nav ref={navRef} className="relative mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-14">
       <div className="flex items-center justify-between gap-2 py-4 sm:py-5">
-        <span className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <span className="flex shrink-0 items-center gap-2 sm:gap-3">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-pine text-sm font-bold text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)] sm:h-10 sm:w-10 sm:text-base">
             TA
           </span>
@@ -171,7 +171,7 @@ export function LandingNav({ onOpenApp, onSampleRun }: LandingNavProps) {
           <button
             type="button"
             onClick={onSampleRun}
-            className="hidden rounded-full border border-line bg-white/85 px-5 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-pine hover:text-pine sm:block"
+            className="hidden whitespace-nowrap rounded-full border border-line bg-white/85 px-5 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-pine hover:text-pine lg:block"
           >
             See a sample run
           </button>
