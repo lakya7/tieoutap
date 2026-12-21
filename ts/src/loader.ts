@@ -191,14 +191,18 @@ export function loadLedgerCsv(text: string): LedgerLine[] {
     };
   });
 
-  // SAP FBL1N and similar credit-normal AP subledgers export vendor invoices (KR/RE/INV) as
-  // negative credits and credit memos (KG/CRN) as positive debits. Normalize to TieOut's
-  // payable convention (invoices positive, credits negative) when every invoice is negative.
+  // SAP FBL1N credit-normal AP subledgers export vendor invoices (KR/RE/RN) as negative
+  // credits and credit memos (KG) as positive debits. Only flip signs when the export uses
+  // SAP credit-normal doc types and every invoice has negative original & open amounts —
+  // never flip standard INV rows (which may legitimately be negative when overpaid).
+  const SAP_TYPES = new Set(["KR", "RE", "RN", "KG", "KZ", "ZP"]);
+  const hasSapDocType = rows.some((r) => SAP_TYPES.has((r["type"] ?? "").trim().toUpperCase()));
   const invoices = lines.filter((l) => l.doc_type === "INV");
   const credits = lines.filter((l) => l.doc_type === "CRN");
   if (
+    hasSapDocType &&
     invoices.length > 0 &&
-    invoices.every((l) => l.open_amount < 0) &&
+    invoices.every((l) => l.original_amount < 0 && l.open_amount < 0) &&
     credits.every((l) => l.open_amount >= 0)
   ) {
     return lines.map((l) => ({

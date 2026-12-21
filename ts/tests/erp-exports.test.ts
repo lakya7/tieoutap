@@ -115,4 +115,30 @@ describe("real-world ERP export formats (Oracle Fusion & SAP FBL1N)", () => {
     const result = reconcile(stmt, ledger, "MERIDIAN", "2026-06-30");
     expect(result.findings).toEqual([]);
   });
+
+  it("does not flip signs on an overpaid standard invoice in the ledger", () => {
+    const stmt = loadStatementCsv(
+      ["ref,date,type,amount,currency", "88214,2026-06-03,INV,100.00,USD"].join("\n"),
+    );
+    const ledger = loadLedgerCsv(
+      ["ref,supplier,date,type,original,open,currency", "88214,MERIDIAN,2026-06-03,INV,100.00,-100.00,USD"].join(
+        "\n",
+      ),
+    );
+    expect(ledger[0]?.open_amount).toBe(-10000);
+    const result = reconcile(stmt, ledger, "MERIDIAN", "2026-06-30");
+    expect(result.findings.length).toBeGreaterThan(0);
+  });
+
+  it("handles mixed unambiguous slash dates without rejecting the file", () => {
+    const stmt = loadStatementCsv(
+      [
+        "ref,date,type,amount",
+        "88214,30/06/2026,INV,100.00",
+        "88215,06/29/2026,INV,200.00",
+      ].join("\n"),
+    );
+    expect(stmt[0]?.doc_date).toBe("2026-06-30");
+    expect(stmt[1]?.doc_date).toBe("2026-06-29");
+  });
 });
