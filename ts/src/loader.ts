@@ -49,22 +49,92 @@ export function parseCsv(text: string): Record<string, string>[] {
     .map((r) => Object.fromEntries(header.map((h, j) => [h, r[j] ?? ""])));
 }
 
+const MONTHS: Record<string, string> = {
+  jan: "01",
+  feb: "02",
+  mar: "03",
+  apr: "04",
+  may: "05",
+  jun: "06",
+  jul: "07",
+  aug: "08",
+  sep: "09",
+  oct: "10",
+  nov: "11",
+  dec: "12",
+};
+
+function isoFromParts(year: number, month: number, day: number, raw: string): string {
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    throw new Error(`bad date: ${raw}`);
+  }
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
 function parseDate(raw: string): string {
   const s = raw.trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error(`bad date: ${raw}`);
+  // ISO: YYYY-MM-DD or YYYY/MM/DD
+  let m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(s);
+  if (m) return isoFromParts(Number(m[1]), Number(m[2]), Number(m[3]), raw);
+
+  // SAP FBL1N: DD.MM.YYYY
+  m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
+  if (m) return isoFromParts(Number(m[3]), Number(m[2]), Number(m[1]), raw);
+
+  // Oracle Fusion / EBS: DD-Mon-YYYY or DD-Mon-YY (e.g. "15-Jul-2026" or "15-JUL-26")
+  m = /^(\d{1,2})[-\s]([A-Za-z]{3})[-\s](\d{2}|\d{4})$/.exec(s);
+  if (m && m[1] && m[2] && m[3]) {
+    const mon = MONTHS[m[2].toLowerCase()];
+    if (mon) {
+      const y = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+      return isoFromParts(y, Number(mon), Number(m[1]), raw);
+    }
+  }
+
+  // Slash dates: MM/DD/YYYY (US ERP default) or DD/MM/YYYY when first part > 12
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  if (m) {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    const y = Number(m[3]);
+    return a > 12 ? isoFromParts(y, b, a, raw) : isoFromParts(y, a, b, raw);
+  }
+
+  throw new Error(`bad date: ${raw}`);
+}
+
+function normaliseDocType(raw: string, amountCents: number): string {
+  const s = raw.trim().toUpperCase();
+  if (!s) return amountCents < 0 ? "CRN" : "INV";
+  if (s === "INV" || s === "CRN" || s === "PMT") return s;
+  // SAP FBL1N document types: KR/RE/RN = vendor invoice, KG = credit memo, KZ/ZP = payment
+  if (s === "KR" || s === "RE" || s === "RN") return "INV";
+  if (s === "KG") return "CRN";
+  if (s === "KZ" || s === "ZP") return "PMT";
+  // Oracle Fusion / EBS / QuickBooks / Xero labels
+  if (s === "STANDARD" || s === "INVOICE" || s === "BILL" || s === "PREPAYMENT" || s === "DEBIT") {
+    return "INV";
+  }
+  if (s === "CREDIT" || s === "CREDIT MEMO" || s === "CREDIT NOTE" || s === "CM" || s === "CN") {
+    return "CRN";
+  }
+  if (s === "PAYMENT" || s === "PAY" || s === "WIRE" || s === "CHECK") {
+    return "PMT";
+  }
   return s;
 }
 
 export function loadStatementCsv(text: string): StatementLine[] {
   return parseCsv(text).map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
+    const amount = parseAmount(row["amount"] ?? "");
     return {
       id: `S${i + 1}`,
       raw_ref: rawRef,
       normalised_ref: normaliseRef(rawRef),
       doc_date: parseDate(row["date"] ?? ""),
-      doc_type: (row["type"] ?? "").trim().toUpperCase(),
-      amount: parseAmount(row["amount"] ?? ""),
+      doc_type: normaliseDocType(row["type"] ?? "", amount),
+      amount,
       currency: (row["currency"] ?? "").trim().toUpperCase() || "USD",
       po_number: (row["po"] ?? "").trim(),
     };
@@ -74,15 +144,18 @@ export function loadStatementCsv(text: string): StatementLine[] {
 export function loadLedgerCsv(text: string): LedgerLine[] {
   return parseCsv(text).map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
+    const open = parseAmount(row["open"] ?? "");
+    const rawOrig = (row["original"] ?? "").trim();
+    const original = rawOrig === "" ? open : parseAmount(rawOrig);
     return {
       id: `L${i + 1}`,
       supplier: (row["supplier"] ?? "").trim(),
       raw_ref: rawRef,
       normalised_ref: normaliseRef(rawRef),
       doc_date: parseDate(row["date"] ?? ""),
-      doc_type: (row["type"] ?? "").trim().toUpperCase(),
-      original_amount: parseAmount(row["original"] ?? ""),
-      open_amount: parseAmount(row["open"] ?? ""),
+      doc_type: normaliseDocType(row["type"] ?? "", open),
+      original_amount: original,
+      open_amount: open,
       currency: (row["currency"] ?? "").trim().toUpperCase() || "USD",
       po_number: (row["po"] ?? "").trim(),
     };

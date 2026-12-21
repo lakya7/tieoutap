@@ -1,3 +1,10 @@
 {
-  "crons": [{ "path": "/api/keepalive", "schedule": "0 9 * * *" }]
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 9 * * *" }],
+  "rewrites": [
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/terms-of-service", "destination": "/index.html" },
+    { "source": "/security", "destination": "/index.html" }
+  ]
 }
