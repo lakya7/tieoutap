@@ -103,13 +103,16 @@ function parseDate(raw: string, slashOrder: SlashOrder = "MDY"): string {
     }
   }
 
-  // Slash dates: obey file-level slashOrder (DMY if any date had day > 12, else MDY)
+  // Slash dates: honor unambiguous dates first (a > 12 => DMY, b > 12 => MDY),
+  // then fall back to file-level slashOrder for ambiguous dates (both <= 12).
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
   if (m) {
     const a = Number(m[1]);
     const b = Number(m[2]);
     const y = Number(m[3]);
-    return slashOrder === "DMY" || a > 12
+    if (a > 12) return isoFromParts(y, b, a, raw);
+    if (b > 12) return isoFromParts(y, a, b, raw);
+    return slashOrder === "DMY"
       ? isoFromParts(y, b, a, raw)
       : isoFromParts(y, a, b, raw);
   }
