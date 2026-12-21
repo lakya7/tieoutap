@@ -98,6 +98,17 @@ export function AuthPanel({ onSampleRun }: AuthPanelProps) {
         >
           {busy ? 'Working…' : mode === 'signin' ? 'Sign in' : 'Sign up'}
         </button>
+        <p className="text-center text-xs text-ink-faint">
+          By continuing you agree to our{' '}
+          <a href="#terms" className="font-medium text-pine hover:underline">
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a href="#privacy-policy" className="font-medium text-pine hover:underline">
+            Privacy Policy
+          </a>
+          .
+        </p>
       </form>
       <p className="mt-4 text-center text-sm text-ink-soft">
         {mode === 'signin' ? (

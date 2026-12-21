@@ -111,7 +111,7 @@ const PAGES: Record<TrustPageId, PageContent> = {
       {
         heading: 'Accounts, trial, and billing',
         paras: [
-          'Sign-up is free and includes a 14-day free trial with full access — no card required. After the trial, continued use requires a paid subscription: the Solo plan is $49 per user per month and includes 25 AI statement reads (PDF/image) per month, with reconciliation itself unmetered; Team and Firm plans are agreed individually. Contact us and we will set your subscription up (billing is handled by Stripe). You can cancel at any time from the billing portal; access continues to the end of the paid period. Prices may change with notice; changes never apply retroactively to a period you have already paid for.',
+          'Sign-up is free and includes a 14-day free trial with full access — no card required. After the trial, continued use requires a paid subscription: the Solo plan is $49 per user per month and includes 25 AI statement reads (PDF/image) per month, with spreadsheet reconciliation itself unmetered. There are no automatic overage charges — after 25 AI reads in a month, spreadsheet reconciliations continue without interruption, and you can upgrade to a Team & Firm plan or contact us for higher monthly AI read volumes. Team and Firm plans are agreed individually. Billing is handled by Stripe. You can cancel at any time from the billing portal; access continues to the end of the paid period. Prices may change with notice; changes never apply retroactively to a period you have already paid for.',
         ],
       },
       {

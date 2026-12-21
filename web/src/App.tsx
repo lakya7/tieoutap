@@ -35,6 +35,14 @@ function isTrustPage(hash: string): hash is TrustPageId {
   return (TRUST_PAGES as string[]).includes(hash)
 }
 
+function trustPageFromPath(pathname: string): TrustPageId | null {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase()
+  if (clean === 'privacy' || clean === 'privacy-policy') return 'privacy-policy'
+  if (clean === 'terms' || clean === 'terms-of-service') return 'terms'
+  if (clean === 'security') return 'security'
+  return null
+}
+
 const LANDING_ANCHORS = [
   'features',
   'ai',
@@ -94,6 +102,8 @@ export default function App() {
   const [view, setView] = useState<View>(() => {
     const hash = location.hash.slice(1)
     if (isTrustPage(hash)) return hash
+    const fromPath = trustPageFromPath(location.pathname)
+    if (fromPath) return fromPath
     return hash === '' || LANDING_ANCHORS.includes(hash) ? 'landing' : 'app'
   })
   const [guestRunUsed, setGuestRunUsed] = useState(readGuestRunUsed)
@@ -231,7 +241,8 @@ export default function App() {
     setView('landing')
     setRun(null)
     setError(null)
-    history.replaceState(null, '', location.pathname)
+    const nextPath = trustPageFromPath(location.pathname) ? '/' : location.pathname
+    history.replaceState(null, '', nextPath)
   }
 
   const copyLink = async () => {

@@ -414,7 +414,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
             <p className="mt-3 flex flex-wrap items-center gap-2.5 text-base text-ink">
               <span className="font-semibold">Invoice missing from your ledger</span>
               <span className="whitespace-nowrap rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
-                Recurring &mdash; also open on the 2026-08-31 run
+                Recurring &mdash; also open on the prior close (2026-06-30)
               </span>
             </p>
             <p className="mt-2.5 text-sm text-ink-faint">
@@ -424,60 +424,34 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
         </div>
       </section>
 
-      {/* Invoices on hold */}
+      {/* Secondary module: Invoices on hold */}
       <section id="holds" className="scroll-mt-6 border-b border-line bg-cream">
-        <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
-          <SectionHead
-            eyebrow="New — for buyers & AP"
-            title="Invoices on hold, worked"
-            accent="supplier by supplier"
-          />
-          <p className="mt-4 max-w-4xl text-lg leading-relaxed text-ink-soft">
-            Every ERP puts invoices on hold &mdash; short receipts, price variances, tax
-            differences, approval and administrative holds &mdash; and working them is a
-            manual grind of reading hold reasons, writing supplier emails, and chasing
-            proof. Drop your Invoices On Hold report into the holds workbench and TieOut
-            does the legwork.
-          </p>
-          <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: 'Supplier-wise hold queue',
-                body: 'One upload of your ERP\u2019s on-hold report becomes a queue grouped by supplier, largest amount first \u2014 with hold reasons, buyer comments, quantities, and a deterministic aging summary by reason and age bucket.',
-              },
-              {
-                title: 'Reason-aware drafts',
-                body: 'TieOut reads each hold reason and your comments, then drafts the right message: quantity holds ask the supplier for proof documents confirming the shipped quantity \u2014 or a credit note if only part shipped; price and tax holds ask for the agreed support. You review and send every email yourself.',
-              },
-              {
-                title: 'Internal holds stay internal',
-                body: 'Approval, distribution, and missing-receipt holds don\u2019t belong in a supplier\u2019s inbox. TieOut routes them to an internal action draft instead \u2014 ask receiving to post the receipt, ask the approver to clear the hold.',
-              },
-              {
-                title: 'Proof, chased and verified',
-                body: 'Unanswered requests show their age with a one-click follow-up draft. When the supplier\u2019s proof document arrives, AI reads it and the deterministic engine compares quantities \u2014 every action lands in a per-invoice activity log, exported in the hold pack.',
-              },
-            ].map((p) => (
-              <div key={p.title} className="editorial-card p-7">
-                <h3 className="text-xl font-bold text-ink">{p.title}</h3>
-                <p className="mt-2.5 text-base leading-relaxed text-ink-soft">{p.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="editorial-card mt-10 flex flex-wrap items-center justify-between gap-6 p-7">
-            <p className="max-w-3xl text-base leading-relaxed text-ink-soft">
-              <span className="font-semibold text-ink">You stay in control:</span> the
-              report is processed in your browser, no email is ever sent automatically,
-              and releasing the hold happens in your ERP &mdash; by you, with the
-              evidence in hand.
-            </p>
-            <button
-              type="button"
-              onClick={onOpenHolds}
-              className="btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-base font-semibold"
-            >
-              Open the holds workbench <span aria-hidden="true">→</span>
-            </button>
+        <div className="mx-auto max-w-[1600px] px-6 py-16 lg:px-12">
+          <div className="editorial-card flex flex-col justify-between gap-8 p-8 sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-3xl">
+              <p className="inline-flex items-center rounded-full bg-moss px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-pine">
+                Optional secondary module &middot; Included
+              </p>
+              <h2 className="mt-3.5 font-display text-3xl font-normal leading-[1.1] text-ink sm:text-4xl">
+                Also have <em className="italic text-pine">invoices on hold?</em>
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                Statement reconciliation is the core workflow, and TieOut AP also
+                includes a separate <strong className="font-semibold text-ink">Holds Workbench</strong>{' '}
+                for AP teams and buyers clearing ERP on-hold reports &mdash; grouping holds
+                by supplier, drafting reason-aware supplier or internal follow-ups, and
+                verifying proof documents locally in your browser.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <button
+                type="button"
+                onClick={onOpenHolds}
+                className="rounded-full border-2 border-pine px-6 py-3 text-base font-semibold text-pine transition-colors hover:bg-moss"
+              >
+                Open the holds workbench <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -593,15 +567,23 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 then is discarded &mdash; never stored. Nothing is ever written to your
                 ERP or sent on your behalf.
               </p>
-              <a href="#security" className="link-bold mt-6 inline-block text-base">
-                Read the full security &amp; data-handling page
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
+                <a href="#security" className="link-bold">
+                  Security &amp; data handling
+                </a>
+                <a href="#privacy-policy" className="font-semibold text-pine hover:underline">
+                  Privacy Policy
+                </a>
+                <a href="#terms" className="font-semibold text-pine hover:underline">
+                  Terms of Service
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Trust strip */}
+      {/* Measured proof & trust strip */}
       <section className="mx-auto max-w-5xl px-6 py-24 text-center lg:px-12">
         <div aria-hidden="true" className="double-rule mx-auto w-20 text-pine" />
         <p className="mt-8 font-display text-4xl font-normal leading-snug text-ink sm:text-[2.75rem]">
@@ -612,6 +594,35 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
         <p className="mt-4 text-base text-ink-soft">
           Uncertain matches are surfaced for human review, never quietly applied.
         </p>
+        <div className="editorial-card mx-auto mt-10 grid max-w-4xl gap-6 p-7 text-left sm:grid-cols-3">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pine">
+              Measured on sample run
+            </p>
+            <p className="mt-1.5 font-display text-3xl text-ink">&lt; 50 ms</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              Full six-pass match, classification, and signed bridge locally in the browser.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pine">
+              Verified variance
+            </p>
+            <p className="mt-1.5 font-display text-3xl text-ink">$24,469.00 → 0.00</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              6 real AP discrepancy classes explained to the penny across $59,165.00 vs $34,696.00.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pine">
+              ERP export formats tested
+            </p>
+            <p className="mt-1.5 font-display text-3xl text-ink">Oracle &amp; SAP</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              Automated tests verify Oracle Fusion dates/currency and SAP FBL1N EU decimals &amp; trailing signs.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* Pricing */}
@@ -629,12 +640,14 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
               </div>
               <div className="mt-4 flex items-baseline gap-2">
                 <p className="font-display text-6xl font-normal text-ink">$49</p>
-                <p className="text-base text-ink-soft">/ month</p>
+                <p className="text-base text-ink-soft">/ user / month</p>
               </div>
+              <p className="mt-1 text-sm text-ink-faint">Per user, billed monthly. Cancel anytime.</p>
               <ul className="mt-6 divide-y divide-line text-base text-ink-soft">
                 {[
                   'Unlimited reconciliations & batch runs (Excel, CSV, TSV — all in your browser)',
                   '25 AI statement reads / month (PDF & scanned statements)',
+                  'No surprise overage fees — after 25 AI reads, spreadsheet runs stay unlimited; upgrade to Team & Firm anytime for higher PDF volume',
                   'AI column mapping and AI summaries (fair use)',
                   'Run history, recurring-exception tracking, drafted supplier emails',
                   'Excel exception exports, audit packs, shareable runs',
@@ -701,9 +714,11 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
             </div>
           </div>
           <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-ink-faint">
-            Reconciliation itself runs in your browser and is never metered. The AI
-            statement-read allowance covers PDF and scanned statements, which are read
-            server-side — spreadsheet statements don&rsquo;t count against it.
+            Reconciliation itself runs in your browser and is never metered. The 25/month
+            AI statement-read allowance covers PDF and scanned statements read server-side
+            &mdash; Excel, CSV, and TSV statements don&rsquo;t count against it. There are
+            no automatic overage charges; if you need more than 25 PDF reads in a month,
+            switch to Team &amp; Firm or contact us to raise your monthly allowance.
           </p>
         </div>
       </section>
