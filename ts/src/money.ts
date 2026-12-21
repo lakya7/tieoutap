@@ -7,11 +7,10 @@ export function detectCurrency(raw: string): string | null {
   let s = raw.trim();
   if (s.startsWith("(") && s.endsWith(")")) s = s.slice(1, -1).trim();
   if (s.startsWith("-") || s.startsWith("+")) s = s.slice(1).trim();
-  const iso = /^(USD|EUR|GBP|CAD|AUD|INR|CHF)\s+/i.exec(s);
+  const iso = /^(USD|EUR|GBP|CAD|AUD|INR|CHF|JPY|CNY)\s+/i.exec(s);
   if (iso && iso[1]) return iso[1].toUpperCase();
   if (s.startsWith("€")) return "EUR";
   if (s.startsWith("£")) return "GBP";
-  if (s.startsWith("¥")) return "JPY";
   if (s.startsWith("$")) return "USD";
   return null;
 }
@@ -38,7 +37,7 @@ export function parseAmount(raw: string): Cents {
   }
 
   // Strip common currency symbols / leading ISO currency codes (e.g. "$", "€", "£", "USD ")
-  s = s.replace(/^(?:[$€£¥]|(?:USD|EUR|GBP|CAD|AUD|INR|CHF)\s+)/i, "").trim();
+  s = s.replace(/^(?:[$€£¥]|(?:USD|EUR|GBP|CAD|AUD|INR|CHF|JPY|CNY)\s+)/i, "").trim();
   if (s.startsWith("-")) {
     sign *= -1;
     s = s.slice(1).trim();
