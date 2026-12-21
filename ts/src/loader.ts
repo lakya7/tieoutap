@@ -71,7 +71,19 @@ function isoFromParts(year: number, month: number, day: number, raw: string): st
   return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-function parseDate(raw: string): string {
+type SlashOrder = "MDY" | "DMY";
+
+/** Detects file-wide slash date order: if any row has first component > 12 (e.g. 30/06/2026),
+ * the whole file is treated as day-first (DD/MM/YYYY) so ambiguous dates like 07/06/2026 stay consistent. */
+function detectSlashOrder(rows: Record<string, string>[]): SlashOrder {
+  for (const row of rows) {
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((row["date"] ?? "").trim());
+    if (m && Number(m[1]) > 12) return "DMY";
+  }
+  return "MDY";
+}
+
+function parseDate(raw: string, slashOrder: SlashOrder = "MDY"): string {
   const s = raw.trim();
   // ISO: YYYY-MM-DD or YYYY/MM/DD
   let m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(s);
@@ -91,13 +103,15 @@ function parseDate(raw: string): string {
     }
   }
 
-  // Slash dates: MM/DD/YYYY (US ERP default) or DD/MM/YYYY when first part > 12
+  // Slash dates: obey file-level slashOrder (DMY if any date had day > 12, else MDY)
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
   if (m) {
     const a = Number(m[1]);
     const b = Number(m[2]);
     const y = Number(m[3]);
-    return a > 12 ? isoFromParts(y, b, a, raw) : isoFromParts(y, a, b, raw);
+    return slashOrder === "DMY" || a > 12
+      ? isoFromParts(y, b, a, raw)
+      : isoFromParts(y, a, b, raw);
   }
 
   throw new Error(`bad date: ${raw}`);
@@ -125,7 +139,9 @@ function normaliseDocType(raw: string, amountCents: number): string {
 }
 
 export function loadStatementCsv(text: string): StatementLine[] {
-  return parseCsv(text).map((row, i) => {
+  const rows = parseCsv(text);
+  const slashOrder = detectSlashOrder(rows);
+  return rows.map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
     const rawAmount = row["amount"] ?? "";
     const amount = parseAmount(rawAmount);
@@ -135,7 +151,7 @@ export function loadStatementCsv(text: string): StatementLine[] {
       id: `S${i + 1}`,
       raw_ref: rawRef,
       normalised_ref: normaliseRef(rawRef),
-      doc_date: parseDate(row["date"] ?? ""),
+      doc_date: parseDate(row["date"] ?? "", slashOrder),
       doc_type: normaliseDocType(row["type"] ?? "", amount),
       amount,
       currency,
@@ -145,7 +161,9 @@ export function loadStatementCsv(text: string): StatementLine[] {
 }
 
 export function loadLedgerCsv(text: string): LedgerLine[] {
-  return parseCsv(text).map((row, i) => {
+  const rows = parseCsv(text);
+  const slashOrder = detectSlashOrder(rows);
+  return rows.map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
     const rawOpen = row["open"] ?? "";
     const open = parseAmount(rawOpen);
@@ -161,7 +179,7 @@ export function loadLedgerCsv(text: string): LedgerLine[] {
       supplier: (row["supplier"] ?? "").trim(),
       raw_ref: rawRef,
       normalised_ref: normaliseRef(rawRef),
-      doc_date: parseDate(row["date"] ?? ""),
+      doc_date: parseDate(row["date"] ?? "", slashOrder),
       doc_type: normaliseDocType(row["type"] ?? "", open),
       original_amount: original,
       open_amount: open,
