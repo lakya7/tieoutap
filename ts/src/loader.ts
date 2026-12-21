@@ -1,7 +1,7 @@
 /** CSV loading for Phase 1, browser-friendly: parses CSV text (no filesystem
  * access here). Statement CSV is pre-parsed (hand-typed from a PDF). */
 import type { LedgerLine, StatementLine } from "./models.js";
-import { parseAmount } from "./money.js";
+import { detectCurrency, parseAmount } from "./money.js";
 import { normaliseRef } from "./normalise.js";
 
 /** Minimal CSV parser: quoted fields with "" escapes, \r\n or \n line ends. */
@@ -127,7 +127,10 @@ function normaliseDocType(raw: string, amountCents: number): string {
 export function loadStatementCsv(text: string): StatementLine[] {
   return parseCsv(text).map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
-    const amount = parseAmount(row["amount"] ?? "");
+    const rawAmount = row["amount"] ?? "";
+    const amount = parseAmount(rawAmount);
+    const currency =
+      (row["currency"] ?? "").trim().toUpperCase() || detectCurrency(rawAmount) || "USD";
     return {
       id: `S${i + 1}`,
       raw_ref: rawRef,
@@ -135,7 +138,7 @@ export function loadStatementCsv(text: string): StatementLine[] {
       doc_date: parseDate(row["date"] ?? ""),
       doc_type: normaliseDocType(row["type"] ?? "", amount),
       amount,
-      currency: (row["currency"] ?? "").trim().toUpperCase() || "USD",
+      currency,
       po_number: (row["po"] ?? "").trim(),
     };
   });
@@ -144,9 +147,15 @@ export function loadStatementCsv(text: string): StatementLine[] {
 export function loadLedgerCsv(text: string): LedgerLine[] {
   return parseCsv(text).map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
-    const open = parseAmount(row["open"] ?? "");
+    const rawOpen = row["open"] ?? "";
+    const open = parseAmount(rawOpen);
     const rawOrig = (row["original"] ?? "").trim();
     const original = rawOrig === "" ? open : parseAmount(rawOrig);
+    const currency =
+      (row["currency"] ?? "").trim().toUpperCase() ||
+      detectCurrency(rawOpen) ||
+      detectCurrency(rawOrig) ||
+      "USD";
     return {
       id: `L${i + 1}`,
       supplier: (row["supplier"] ?? "").trim(),
@@ -156,7 +165,7 @@ export function loadLedgerCsv(text: string): LedgerLine[] {
       doc_type: normaliseDocType(row["type"] ?? "", open),
       original_amount: original,
       open_amount: open,
-      currency: (row["currency"] ?? "").trim().toUpperCase() || "USD",
+      currency,
       po_number: (row["po"] ?? "").trim(),
     };
   });
