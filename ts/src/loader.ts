@@ -163,7 +163,7 @@ export function loadStatementCsv(text: string): StatementLine[] {
 export function loadLedgerCsv(text: string): LedgerLine[] {
   const rows = parseCsv(text);
   const slashOrder = detectSlashOrder(rows);
-  return rows.map((row, i) => {
+  const lines: LedgerLine[] = rows.map((row, i) => {
     const rawRef = (row["ref"] ?? "").trim();
     const rawOpen = row["open"] ?? "";
     const open = parseAmount(rawOpen);
@@ -187,4 +187,23 @@ export function loadLedgerCsv(text: string): LedgerLine[] {
       po_number: (row["po"] ?? "").trim(),
     };
   });
+
+  // SAP FBL1N and similar credit-normal AP subledgers export vendor invoices (KR/RE/INV) as
+  // negative credits and credit memos (KG/CRN) as positive debits. Normalize to TieOut's
+  // payable convention (invoices positive, credits negative) when every invoice is negative.
+  const invoices = lines.filter((l) => l.doc_type === "INV");
+  const credits = lines.filter((l) => l.doc_type === "CRN");
+  if (
+    invoices.length > 0 &&
+    invoices.every((l) => l.open_amount < 0) &&
+    credits.every((l) => l.open_amount >= 0)
+  ) {
+    return lines.map((l) => ({
+      ...l,
+      original_amount: -l.original_amount,
+      open_amount: -l.open_amount,
+    }));
+  }
+
+  return lines;
 }

@@ -69,4 +69,50 @@ describe("real-world ERP export formats (Oracle Fusion & SAP FBL1N)", () => {
       "UNRECORDED_LIABILITY",
     ]);
   });
+
+  it("normalizes credit-normal SAP FBL1N ledgers (negative KR invoices, positive KG credits)", () => {
+    const stmt = loadStatementCsv(
+      [
+        "ref,date,type,amount,currency",
+        '88214,03.06.2026,INV,"4.820,00",EUR',
+        '1147,24.06.2026,CRN,"2.760,00-",EUR',
+      ].join("\n"),
+    );
+    const ledger = loadLedgerCsv(
+      [
+        "ref,supplier,date,type,open,currency",
+        '88214,MERIDIAN IND SUPPLIES,05.06.2026,KR,"4.820,00-",EUR',
+        '1147,MERIDIAN IND SUPPLIES,25.06.2026,KG,"2.760,00",EUR',
+      ].join("\n"),
+    );
+    const result = reconcile(stmt, ledger, "MERIDIAN IND SUPPLIES", "2026-07-31");
+    expect(result.bridge.ties_out).toBe(true);
+    expect(result.findings).toEqual([]);
+  });
+
+  it("keeps DD/MM/YYYY consistent across ambiguous dates in a day-first export", () => {
+    const stmt = loadStatementCsv(
+      [
+        "ref,date,type,amount",
+        "88214,07/06/2026,INV,100.00",
+        "88215,30/06/2026,INV,200.00",
+      ].join("\n"),
+    );
+    expect(stmt[0]?.doc_date).toBe("2026-06-07");
+    expect(stmt[1]?.doc_date).toBe("2026-06-30");
+  });
+
+  it("preserves EUR currency when encoded only in the amount cell (€100,00)", () => {
+    const stmt = loadStatementCsv(
+      ["ref,date,type,amount", '88214,03.06.2026,INV,"€100,00"'].join("\n"),
+    );
+    const ledger = loadLedgerCsv(
+      ["ref,supplier,date,type,open,currency", "88214,MERIDIAN,03.06.2026,INV,100.00,EUR"].join(
+        "\n",
+      ),
+    );
+    expect(stmt[0]?.currency).toBe("EUR");
+    const result = reconcile(stmt, ledger, "MERIDIAN", "2026-06-30");
+    expect(result.findings).toEqual([]);
+  });
 });
