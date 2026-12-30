@@ -18,7 +18,7 @@ export function ContactSection() {
     const data = new FormData(form)
     if (!WEB3FORMS_ACCESS_KEY) {
       setStatus('error')
-      setError('Contact form is not configured yet — email us instead.')
+      setError('Contact form is not configured yet — email us directly at support@tieoutap.com.')
       return
     }
     setStatus('sending')
@@ -63,8 +63,15 @@ export function ContactSection() {
           Get in <em className="italic text-pine">touch.</em>
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-ink-soft">
-          Questions, a statement format we should support, or a walkthrough for your team —
-          send a message and we&rsquo;ll reply by email.
+          Beta feedback, a statement or ERP export format we should support, or a walkthrough for your team &mdash;
+          send a message below or email{' '}
+          <a href="mailto:support@tieoutap.com" className="font-semibold text-pine hover:underline">
+            support@tieoutap.com
+          </a>{' '}
+          directly.
+        </p>
+        <p className="mt-2 text-center text-sm text-ink-faint">
+          Built by Jay at VSQUARE SOLUTIONS &middot; Fremont, USA
         </p>
         {status === 'sent' ? (
           <div className="mt-10 rounded-2xl border border-mint/25 bg-mint-soft p-8 text-center">
