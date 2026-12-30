@@ -2,18 +2,11 @@ import { useMemo } from 'react'
 import statementSample from '../../../fixtures/meridian_stmt.csv?raw'
 import ledgerSample from '../../../fixtures/acme_ledger.csv?raw'
 import { formatCentsGrouped } from '../../../ts/src'
-import { exceptionId, findingLabel, orderedFindings } from '../lib/labels'
+import { exceptionId, findingBucketLabel, findingLabel, orderedFindings } from '../lib/labels'
 import { deriveAsAt, deriveSupplier, executeRun } from '../lib/run'
 import { SummaryBar } from './SummaryBar'
 
 const SHOWN_ROWS = 4
-
-const BUCKET_LABELS: Record<string, string> = {
-  cash_at_risk: 'Cash at risk',
-  unrecorded_liability: 'Unrecorded liability',
-  investigate: 'Investigate',
-  explained: 'Explained',
-}
 
 /** The actual results screen, live-rendered from the sample fixtures — the
  * same components and engine output the app shows, not a mock-up. */
@@ -73,7 +66,7 @@ export function ResultsShowcase({ onSampleRun }: { onSampleRun: () => void }) {
                       </span>
                     </td>
                     <td className="px-4 py-2.5 text-ink-soft">
-                      {BUCKET_LABELS[f.bucket] ?? f.bucket}
+                      {findingBucketLabel(f)}
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono tabular-nums text-ink">
                       {formatCentsGrouped(f.amount)}

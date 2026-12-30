@@ -14,6 +14,7 @@ import type { ChipTone } from '../lib/passthrough'
 import {
   FINDING_TYPES,
   exceptionId,
+  findingBucketLabel,
   findingLabel,
   orderedFindings,
   runStorageKey,
@@ -42,13 +43,14 @@ const BUCKET_STYLES: Record<string, string> = {
   unrecorded_liability: 'bg-amber-500/15 text-amber-700',
   investigate: 'bg-sky-500/15 text-sky-700',
   explained: 'bg-moss text-pine-deep',
+  supplier_action: 'bg-amber-500/15 text-amber-800',
 }
 
-const BUCKET_LABELS: Record<string, string> = {
-  cash_at_risk: 'Cash at risk',
-  unrecorded_liability: 'Unrecorded liability',
-  investigate: 'Investigate',
-  explained: 'Explained',
+function bucketStyle(finding: Pick<Finding, 'type' | 'bucket'>): string {
+  if (finding.type === 'PART_PAYMENT' || finding.type === 'PAYMENT_NOT_APPLIED') {
+    return BUCKET_STYLES.supplier_action
+  }
+  return BUCKET_STYLES[finding.bucket] ?? 'bg-paper text-ink-soft'
 }
 
 const METHOD_LABELS: Record<string, string> = {
@@ -533,11 +535,9 @@ function FindingRows({
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-2 sm:hidden">
             <span
-              className={`whitespace-nowrap px-1.5 py-0.5 text-xs font-medium ${
-                BUCKET_STYLES[finding.bucket] ?? 'bg-paper text-ink-soft'
-              }`}
+              className={`whitespace-nowrap px-1.5 py-0.5 text-xs font-medium ${bucketStyle(finding)}`}
             >
-              {BUCKET_LABELS[finding.bucket] ?? finding.bucket}
+              {findingBucketLabel(finding)}
             </span>
             <span className="text-xs text-ink-faint underline decoration-dotted underline-offset-2">
               {open ? 'Hide evidence' : 'Evidence'}
@@ -574,11 +574,9 @@ function FindingRows({
         </td>
         <td className="hidden px-4 py-3 sm:table-cell">
           <span
-            className={`whitespace-nowrap px-2 py-0.5 text-xs font-medium ${
-              BUCKET_STYLES[finding.bucket] ?? 'bg-paper text-ink-soft'
-            }`}
+            className={`whitespace-nowrap px-2 py-0.5 text-xs font-medium ${bucketStyle(finding)}`}
           >
-            {BUCKET_LABELS[finding.bucket] ?? finding.bucket}
+            {findingBucketLabel(finding)}
           </span>
         </td>
         <td className="hidden px-4 py-3 font-mono text-xs lg:table-cell">{findingRefs(run, finding)}</td>
