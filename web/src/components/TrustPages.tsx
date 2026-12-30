@@ -17,7 +17,7 @@ interface PageContent {
   blocks: Block[]
 }
 
-const LAST_UPDATED = '19 September 2026'
+const LAST_UPDATED = '30 December 2026'
 
 const PAGES: Record<TrustPageId, PageContent> = {
   'privacy-policy': {
@@ -92,7 +92,7 @@ const PAGES: Record<TrustPageId, PageContent> = {
       {
         heading: 'Your rights and contact',
         paras: [
-          'You can ask us to delete your account and the data we hold about you at any time. Contact us through the contact form on the home page and we will respond by email.',
+          'You can ask us to delete your account and the data we hold about you at any time. Email support@tieoutap.com or use the contact form on the home page and we will respond by email.',
         ],
       },
     ],
@@ -100,7 +100,7 @@ const PAGES: Record<TrustPageId, PageContent> = {
   terms: {
     title: 'Terms of Service',
     intro:
-      'These terms govern your use of TieOut AP at tieoutap.com. By creating an account or using the service you agree to them.',
+      'These terms govern your use of TieOut AP at tieoutap.com, operated by VSQUARE SOLUTIONS (Fremont, USA). By creating an account or using the service you agree to them.',
     blocks: [
       {
         heading: 'The service',
@@ -138,7 +138,7 @@ const PAGES: Record<TrustPageId, PageContent> = {
       {
         heading: 'Changes and contact',
         paras: [
-          'We may update these terms; material changes will be announced on the site or by email before they take effect. Questions — use the contact form on the home page.',
+          'We may update these terms; material changes will be announced on the site or by email before they take effect. Questions — email support@tieoutap.com or use the contact form on the home page.',
         ],
       },
     ],
@@ -203,7 +203,7 @@ const PAGES: Record<TrustPageId, PageContent> = {
       {
         heading: 'How do I report a security concern?',
         paras: [
-          'Contact us through the contact form on the home page and we will respond promptly by email.',
+          'Email support@tieoutap.com or use the contact form on the home page and we will respond promptly by email.',
         ],
       },
     ],
@@ -271,7 +271,12 @@ export function TrustPage({ page, onHome }: TrustPageProps) {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-5 gap-y-2 px-6 py-6 text-xs text-ink-faint">
-          <span className="font-serif text-sm text-ink-soft">TieOut AP — tieoutap.com</span>
+          <span className="font-serif text-sm text-ink-soft">
+            TieOut AP — tieoutap.com · VSQUARE SOLUTIONS (Fremont, USA)
+          </span>
+          <a href="mailto:support@tieoutap.com" className="text-pine hover:underline">
+            support@tieoutap.com
+          </a>
           <a href="#privacy-policy" className="hover:text-pine">
             Privacy Policy
           </a>

@@ -160,6 +160,10 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
 
         <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-start gap-10 px-6 pb-8 pt-10 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:pt-16">
           <div className="lg:col-span-7 lg:pt-6">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-pine/20 bg-white/85 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em] text-pine shadow-xs backdrop-blur-sm">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-mint" />
+              Public Beta &middot; Free to use while we gather AP feedback
+            </p>
             <h1 className="font-serif text-[2.85rem] font-bold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[4.25rem] lg:text-[4.9rem]">
               Know exactly why your supplier balance{' '}
               <em className="italic text-pine">doesn&rsquo;t match.</em>
@@ -205,7 +209,11 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
             ))}
           </div>
           <p className="mt-3 text-sm text-ink-soft">
-            Works with any ERP or accounting export. No connectors or credentials needed.
+            Works with standard ERP &amp; accounting spreadsheet exports (tested on Oracle Fusion &amp; SAP-style formats).{' '}
+            <a href="#contact" className="font-semibold text-pine hover:underline">
+              Share your export format
+            </a>{' '}
+            if a column needs mapping.
           </p>
         </div>
       </div>
@@ -628,14 +636,30 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
       {/* Pricing */}
       <section ref={pricingRef} id="pricing" className="scroll-mt-6 border-t border-line bg-cream">
         <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12">
-          <SectionHead eyebrow="Pricing" title="Simple pricing," accent="no surprises" center />
-          <div className="mx-auto mt-14 grid max-w-5xl gap-8 text-left md:grid-cols-2">
+          <SectionHead
+            eyebrow="Public Beta & Planned Pricing"
+            title="Free during beta,"
+            accent="simple after"
+            center
+          />
+          <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-pine/20 bg-white px-6 py-4 text-center shadow-xs">
+            <p className="text-base font-semibold text-ink">
+              <span className="mr-2 inline-block rounded-full bg-moss px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.05em] text-pine">
+                Public Beta
+              </span>
+              TieOut AP is currently in open beta &mdash; free to try while we refine workflows with early AP teams.
+            </p>
+            <p className="mt-1 text-sm text-ink-soft">
+              Planned pricing below applies only after general release, with advance notice and no automatic charges.
+            </p>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-5xl gap-8 text-left md:grid-cols-2">
             {/* Solo */}
             <div className="editorial-card p-9 ring-2 ring-pine shadow-[0_14px_36px_rgba(37,99,235,0.12)]">
               <div className="flex items-baseline justify-between">
                 <span className="text-lg font-bold text-ink">Solo</span>
                 <span className="rounded-full bg-moss px-3 py-1 text-xs font-semibold text-pine">
-                  Most popular
+                  Planned &middot; Most popular
                 </span>
               </div>
               <div className="mt-4 flex items-baseline gap-2">
@@ -671,7 +695,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 onClick={onOpenApp}
                 className="btn-primary mt-6 w-full px-5 py-3.5 text-base font-semibold"
               >
-                Start free trial →
+                Try free in Beta →
               </button>
             </div>
             {/* Team / Firm */}
@@ -760,11 +784,25 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
           </div>
         </div>
         <footer className="border-t border-line bg-white/80">
-          <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-2 px-6 py-7 text-sm text-ink-faint sm:flex-row lg:px-12">
-            <span className="text-base font-bold tracking-[0.04em] text-ink">
-              TIEOUT <span className="text-pine">AP</span> — tieoutap.com
-            </span>
+          <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-6 py-7 text-sm text-ink-faint sm:flex-row lg:px-12">
+            <div className="text-center sm:text-left">
+              <span className="text-base font-bold tracking-[0.04em] text-ink">
+                TIEOUT <span className="text-pine">AP</span> — tieoutap.com
+              </span>
+              <span className="ml-2 inline-block rounded-full bg-moss px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em] text-pine">
+                Beta
+              </span>
+              <p className="mt-1 text-xs text-ink-faint">
+                Built by Jay &middot; VSQUARE SOLUTIONS &middot; Fremont, USA
+              </p>
+            </div>
             <span className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="mailto:support@tieoutap.com"
+                className="font-medium text-pine hover:underline"
+              >
+                support@tieoutap.com
+              </a>
               <a href="#privacy-policy" className="font-medium text-ink-soft hover:text-pine">
                 Privacy Policy
               </a>
