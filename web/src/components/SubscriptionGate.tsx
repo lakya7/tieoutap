@@ -111,11 +111,15 @@ export function SubscriptionGate({ children }: { children: ReactNode }) {
 
   return (
     <div className="mx-auto max-w-md border border-line bg-cream p-8">
-      <h2 className="font-serif text-2xl font-medium tracking-tight text-ink">Your free trial has ended</h2>
+      <h2 className="font-serif text-2xl font-medium tracking-tight text-ink">Your 14-day beta trial has ended</h2>
       <p className="mt-1 text-sm text-ink-soft">
-        The Solo plan is $49/month with 25 AI statement reads &mdash;
-        reconciliation itself is never metered. Contact us and we&rsquo;ll set
-        your subscription up.
+        Need more time to test during Public Beta, or ready for the Solo plan ($49/user/month
+        with 25 AI statement reads; spreadsheet reconciliation is never metered)? Contact us
+        or email{' '}
+        <a href="mailto:support@tieoutap.com" className="font-semibold text-pine hover:underline">
+          support@tieoutap.com
+        </a>{' '}
+        and we&rsquo;ll extend your beta access or set up your subscription.
       </p>
       <ul className="mt-4 space-y-2 text-sm text-ink-soft">
         <li>— Your files still never leave the browser</li>

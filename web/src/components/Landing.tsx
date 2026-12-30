@@ -162,7 +162,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
           <div className="lg:col-span-7 lg:pt-6">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-pine/20 bg-white/85 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em] text-pine shadow-xs backdrop-blur-sm">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-mint" />
-              Public Beta &middot; Free to use while we gather AP feedback
+              Public Beta &middot; 14-day free beta access &mdash; no card required
             </p>
             <h1 className="font-serif text-[2.85rem] font-bold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[4.25rem] lg:text-[4.9rem]">
               Know exactly why your supplier balance{' '}
@@ -647,10 +647,14 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
               <span className="mr-2 inline-block rounded-full bg-moss px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.05em] text-pine">
                 Public Beta
               </span>
-              TieOut AP is currently in open beta &mdash; free to try while we refine workflows with early AP teams.
+              New signups get 14 days of free full access (no card required) while we gather feedback from AP teams.
             </p>
             <p className="mt-1 text-sm text-ink-soft">
-              Planned pricing below applies only after general release, with advance notice and no automatic charges.
+              Nothing is charged automatically &mdash; need more time to test during beta? Email{' '}
+              <a href="mailto:support@tieoutap.com" className="font-semibold text-pine hover:underline">
+                support@tieoutap.com
+              </a>{' '}
+              and we&rsquo;ll extend your access.
             </p>
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl gap-8 text-left md:grid-cols-2">
