@@ -71,7 +71,7 @@ export function ContactSection() {
           directly.
         </p>
         <p className="mt-2 text-center text-sm text-ink-faint">
-          Built by Jay at VSQUARE SOLUTIONS &middot; Fremont, USA
+          Built by Jay Ramavathu at VSQUARE SOLUTIONS &middot; Fremont, USA
         </p>
         {status === 'sent' ? (
           <div className="mt-10 rounded-2xl border border-mint/25 bg-mint-soft p-8 text-center">

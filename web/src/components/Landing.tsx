@@ -797,7 +797,7 @@ export function Landing({ onOpenApp, onOpenHolds, onSampleRun }: LandingProps) {
                 Beta
               </span>
               <p className="mt-1 text-xs text-ink-faint">
-                Built by Jay &middot; VSQUARE SOLUTIONS &middot; Fremont, USA
+                Built by Jay Ramavathu &middot; VSQUARE SOLUTIONS &middot; Fremont, USA
               </p>
             </div>
             <span className="flex flex-wrap items-center justify-center gap-4">
